@@ -18,7 +18,10 @@ const SELECTOR = [
   '.rating-summary',
   '.section-head',
   '.cta h2',
-  '.cta .btn'
+  '.cta .btn',
+  '.how-step',
+  '.trust-item',
+  '.faq-item'
 ].join(',');
 
 export default function useScrollReveal() {

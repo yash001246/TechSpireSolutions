@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
 import Stars from '../components/Stars.jsx';
+import CountUp from '../components/CountUp.jsx';
+import Faq from '../components/Faq.jsx';
+import Icon from '../components/Icon.jsx';
 import useFeedback from '../hooks/useFeedback.js';
 import useProjects from '../hooks/useProjects.js';
 import company, { reasons } from '../data/company.js';
@@ -7,20 +10,56 @@ import { getThumb } from '../utils/media.js';
 
 const heroWords = ['We', 'build', 'tech', 'that', 'climbs.'];
 
+const heroChecks = ['On-time delivery', '24/7 support', 'Clear, written scope'];
+
 // Core services shown on the home page (edit text freely)
 const coreServices = [
-  { title: 'Web Design & UI/UX', text: 'Clean, brand-led interfaces that are easy to use on every screen.' },
-  { title: 'Full-Stack Web Development', text: 'Scalable MERN applications, from business websites to custom platforms.' },
-  { title: 'E-commerce & Booking Solutions', text: 'Online stores, secure payments and booking flows that are simple to manage.' },
-  { title: 'SEO & Performance Optimization', text: 'Fast load times, clean structure and search-friendly content that gets found.' },
-  { title: 'AI, Cloud & Automation', text: 'Smart tools, cloud hosting and automation that save time and cut costs.' },
-  { title: 'Maintenance & Support', text: 'Hosting, updates and ongoing improvements after launch.' }
+  { icon: 'design', title: 'Web Design & UI/UX', text: 'Clean, brand-led interfaces that are easy to use on every screen.' },
+  { icon: 'code', title: 'Full-Stack Web Development', text: 'Scalable MERN applications, from business websites to custom platforms.' },
+  { icon: 'cart', title: 'E-commerce & Booking Solutions', text: 'Online stores, secure payments and booking flows that are simple to manage.' },
+  { icon: 'search', title: 'SEO & Performance Optimization', text: 'Fast load times, clean structure and search-friendly content that gets found.' },
+  { icon: 'ai', title: 'AI, Cloud & Automation', text: 'Smart tools, cloud hosting and automation that save time and cut costs.' },
+  { icon: 'support', title: 'Maintenance & Support', text: 'Hosting, updates and ongoing improvements after launch.' }
+];
+
+const steps = [
+  { icon: 'chat', title: 'Discover', text: 'We listen, learn your goals and agree on scope, timeline and budget in writing.' },
+  { icon: 'design', title: 'Design', text: 'Wireframes and visual design you can review and change before any code is written.' },
+  { icon: 'code', title: 'Build', text: 'We develop in short cycles and show real progress at every step.' },
+  { icon: 'rocket', title: 'Launch & grow', text: 'We deploy, test, support and keep improving as your business grows.' }
+];
+
+// Edit these questions and answers freely
+const faqs = [
+  {
+    q: 'How long does a typical project take?',
+    a: 'A business website usually takes 2 to 6 weeks, and custom web or mobile apps take longer. We confirm the timeline in writing before we start, based on your scope.'
+  },
+  {
+    q: 'How much will it cost?',
+    a: 'It depends on what you need. Tell us about your project and we will send a clear, itemised quote, with no hidden charges.'
+  },
+  {
+    q: 'Do you offer support after launch?',
+    a: 'Yes. We offer hosting, monitoring, updates and fixes, with 24/7 customer assistance for the projects we maintain.'
+  },
+  {
+    q: 'Will I own the website or app you build?',
+    a: 'Yes. You own your code, content and accounts. We hand everything over when the project is complete.'
+  },
+  {
+    q: 'Can you work with clients outside India?',
+    a: 'Yes. We work with clients in India and abroad, and keep in touch over WhatsApp, email and video calls.'
+  },
+  {
+    q: 'Do you also do video editing and graphic design?',
+    a: 'Yes. Besides web and app development, we edit videos and Reels and design logos, brand kits and social media creatives. See them in our portfolio.'
+  }
 ];
 
 export default function Home() {
   const { projects } = useProjects();
   const feedback = useFeedback();
-  const [, projectsStat, clientsStat] = company.stats;
 
   return (
     <>
@@ -28,10 +67,13 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-inner">
-            <div className="eyebrow">{company.tagline}</div>
+            <div className="hero-eyebrow">
+              <span className="live-dot" aria-hidden="true" />
+              {company.tagline}
+            </div>
             <h1 className="hero-title" aria-label="We build tech that climbs.">
               {heroWords.map((word, i) => (
-                <span key={word} className="word" aria-hidden="true">
+                <span key={word} className={i === heroWords.length - 1 ? 'word accent' : 'word'} aria-hidden="true">
                   <span style={{ animationDelay: `${180 + i * 100}ms` }}>{word}</span>
                 </span>
               ))}
@@ -44,6 +86,11 @@ export default function Home() {
               <Link to="/services" className="btn btn-dark">Our services</Link>
               <Link to="/contact" className="btn btn-outline">Start a project</Link>
             </div>
+            <ul className="hero-checks">
+              {heroChecks.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
           </div>
 
           <div className="hero-media">
@@ -58,6 +105,28 @@ export default function Home() {
               preload="auto"
               aria-label="Illustration of the TechSpire team building web, cloud and marketing solutions"
             />
+            <div className="float-chip chip-a">
+              <strong>26+</strong>
+              <span>digital services</span>
+            </div>
+            <div className="float-chip chip-b">
+              <span className="live-dot" aria-hidden="true" />
+              <span>24/7 support</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust numbers */}
+      <section className="trust">
+        <div className="container">
+          <div className="trust-bar">
+            {company.stats.map((s) => (
+              <div key={s.label} className="trust-item">
+                <strong><CountUp value={s.value} /></strong>
+                <span>{s.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -79,16 +148,6 @@ export default function Home() {
               Founded in {company.founded} by {company.founder}, we work with clients in India and abroad, and act as an
               extension of your team from the first sketch to launch and beyond.
             </p>
-            <div className="home-facts">
-              <div className="stat">
-                <div className="stat-value">{projectsStat.value}</div>
-                <div className="muted">{projectsStat.label}</div>
-              </div>
-              <div className="stat">
-                <div className="stat-value">{clientsStat.value}</div>
-                <div className="muted">{clientsStat.label}</div>
-              </div>
-            </div>
             <Link to="/about" className="link-arrow">More about us</Link>
           </div>
         </div>
@@ -104,6 +163,7 @@ export default function Home() {
           <div className="grid-3 home-grid">
             {coreServices.map((s) => (
               <div key={s.title} className="line-card">
+                <span className="icon-tile"><Icon name={s.icon} /></span>
                 <h3>{s.title}</h3>
                 <p className="muted">{s.text}</p>
               </div>
@@ -123,10 +183,34 @@ export default function Home() {
             <Link to="/why-choose-us" className="link-arrow">Read more</Link>
           </div>
           <div className="grid-3 home-grid">
-            {reasons.map((r) => (
+            {reasons.map((r, i) => (
               <div key={r.title} className="line-card light">
+                <span className="reason-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{r.title}</h3>
                 <p>{r.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <section className="section white">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">How we work</div>
+              <h2>From idea to launch in four steps.</h2>
+            </div>
+            <Link to="/process" className="link-arrow">See our full process</Link>
+          </div>
+          <div className="how-grid">
+            {steps.map((s, i) => (
+              <div key={s.title} className="how-step">
+                <span className="how-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="icon-tile"><Icon name={s.icon} /></span>
+                <h3>{s.title}</h3>
+                <p className="muted">{s.text}</p>
               </div>
             ))}
           </div>
@@ -141,18 +225,18 @@ export default function Home() {
             <Link to="/portfolio" className="link-arrow">See full portfolio</Link>
           </div>
           <div className="case-grid">
-            {projects.slice(0, 3).map((p) => {
+            {projects.slice(0, 3).map((p, i) => {
               const thumb = getThumb(p);
               const hasImage = Boolean(thumb);
               return (
-                <article key={p.slug} className="case-card">
+                <article key={`${p.slug}-${i}`} className="case-card">
                   <div
                     className={hasImage ? 'case-media has-image' : 'case-media'}
                     style={{ background: p.color, color: hasImage ? '#fff' : p.textColor }}
                   >
                     {hasImage && <img className="case-img" src={thumb} alt={`${p.name} preview`} loading="lazy" />}
                     {!hasImage && <span className="case-orb" style={{ background: p.accent }} aria-hidden="true" />}
-                    <span className="case-sector">{p.sector}</span>
+                    <span className="case-sector">{p.category || p.sector}</span>
                     <span className="case-title-on">{p.name}</span>
                   </div>
                   <div className="case-body">
@@ -164,11 +248,9 @@ export default function Home() {
                     </div>
                     <h3>{p.title}</h3>
                     <p className="case-summary">{p.summary}</p>
-                    {p.link && (
-                      <a className="project-link" href={p.link} target="_blank" rel="noopener noreferrer">
-                        Visit project <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
+                    <Link to="/portfolio" className="project-link">
+                      View in portfolio <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
                 </article>
               );
@@ -203,6 +285,20 @@ export default function Home() {
           ) : (
             <p className="muted">Reviews from our clients will appear here soon.</p>
           )}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section">
+        <div className="container faq-wrap">
+          <div>
+            <div className="eyebrow">FAQ</div>
+            <h2>Questions? We have answers.</h2>
+            <p className="muted faq-note">
+              Cannot find what you are looking for? <Link to="/contact" className="link-arrow">Ask us directly</Link>
+            </p>
+          </div>
+          <Faq items={faqs} />
         </div>
       </section>
     </>

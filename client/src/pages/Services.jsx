@@ -1,9 +1,24 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import { serviceGroups, services, stack } from '../data/services.js';
 
 export default function Services() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All');
+
+  const categories = ['All', ...Array.from(new Set(services.map((s) => s.category)))];
+  const q = query.trim().toLowerCase();
+  const matches = (s) =>
+    (category === 'All' || s.category === category) &&
+    (!q || `${s.name} ${s.summary} ${s.category}`.toLowerCase().includes(q));
+
+  const groups = serviceGroups
+    .map((g) => ({ ...g, items: g.items.filter(matches) }))
+    .filter((g) => g.items.length > 0);
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+
   return (
     <>
       <PageHeader
@@ -13,27 +28,74 @@ export default function Services() {
       />
 
       <section className="section white">
-        <div className="container service-list">
-          {serviceGroups.map((g) => (
-            <div key={g.title} className="service-row">
-              <div>
-                <h2 className="h3">{g.title}</h2>
-                <p>{g.text}</p>
-                <div className="plan-length service-count">{g.items.length} services</div>
+        <div className="container">
+          {/* Search and filter */}
+          <div className="svc-toolbar">
+            <label className="svc-search">
+              <span className="sr-only">Search services</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search services, e.g. app, SEO, logo"
+              />
+            </label>
+            <div className="filters tight" role="group" aria-label="Filter by category">
+              {categories.map((c) => (
+                <button
+                  key={c}
+                  className={category === c ? 'chip active' : 'chip'}
+                  aria-pressed={category === c}
+                  onClick={() => setCategory(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="muted svc-count" aria-live="polite">
+            {total} {total === 1 ? 'service' : 'services'}
+            {q ? ` matching "${query.trim()}"` : ''}
+          </p>
+
+          {groups.map((g) => (
+            <div key={g.title} className="svc-group">
+              <div className="svc-group-head">
+                <div>
+                  <h2 className="h3">{g.title}</h2>
+                  <p className="muted">{g.text}</p>
+                </div>
+                <span className="plan-length">{g.items.length} services</span>
               </div>
-              <div className="svc-list">
+              <div className="svc-grid">
                 {g.items.map((s) => (
-                  <Link key={s.slug} to={`/services/${s.slug}`} className="svc-item">
-                    <span className="svc-text">
-                      <span className="svc-name">{s.name}</span>
-                      <span className="svc-summary">{s.summary}</span>
+                  <Link key={s.slug} to={`/services/${s.slug}`} className="svc-card">
+                    <span className="svc-card-cat">{s.category}</span>
+                    <span className="svc-name">{s.name}</span>
+                    <span className="svc-summary">{s.summary}</span>
+                    <span className="svc-card-go">
+                      View details <span aria-hidden="true">→</span>
                     </span>
-                    <span className="svc-arrow" aria-hidden="true">&rarr;</span>
                   </Link>
                 ))}
               </div>
             </div>
           ))}
+
+          {total === 0 && (
+            <div className="svc-empty">
+              <h3>No services match your search.</h3>
+              <p className="muted">Try a different word, or tell us what you need and we will help.</p>
+              <div className="btn-row">
+                <button className="btn btn-outline" onClick={() => { setQuery(''); setCategory('All'); }}>Clear search</button>
+                <Link to="/contact" className="btn btn-dark">Talk to us</Link>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

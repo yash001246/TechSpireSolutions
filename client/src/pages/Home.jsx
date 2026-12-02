@@ -173,7 +173,7 @@ export default function Home() {
       </section>
 
       {/* 4. Why choose us */}
-      <section className="section dark">
+      <section className="section dark why-section">
         <div className="container">
           <div className="section-head">
             <div>

@@ -1226,3 +1226,24 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   .chip-a, .chip-b, .hero-checks, .faq-item p { animation: none !important; }
   .icon-tile, .svc-card, .svc-card::before, .faq-icon, .faq-icon::before, .faq-icon::after { transition: none; }
 }
+
+/* ============================================================
+   Why choose us (Home): gradient background with glass cards
+   ============================================================ */
+html body .section.dark.why-section { overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(ellipse 55% 75% at 92% 0%, color-mix(in srgb, var(--blue) 75%, transparent), transparent 65%),
+    radial-gradient(ellipse 45% 65% at 0% 100%, color-mix(in srgb, var(--coral) 42%, transparent), transparent 65%),
+    linear-gradient(160deg, #0a0f2c 0%, #131c5c 100%); }
+html body .section.dark.why-section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.2px); background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 40%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 90% at 50% 40%, #000 20%, transparent 80%); }
+html body .section.dark.why-section .line-card { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.18); border-top-color: var(--sun);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.7); }
+html body .section.dark.why-section .line-card:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
+html body .section.dark.why-section .line-card.light:nth-child(3n + 2) { border-top-color: var(--coral); }
+html body .section.dark.why-section .line-card.light:nth-child(3n) { border-top-color: #8f9bff; }
+html body .section.dark.why-section .line-card p { color: #d6dbf3; }
+html body .section.dark.why-section .link-arrow { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.7); }
+html body .section.dark.why-section .link-arrow:hover { color: var(--sun); border-bottom-color: var(--sun); }

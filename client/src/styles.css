@@ -1247,3 +1247,143 @@ html body .section.dark.why-section .line-card.light:nth-child(3n) { border-top-
 html body .section.dark.why-section .line-card p { color: #d6dbf3; }
 html body .section.dark.why-section .link-arrow { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.7); }
 html body .section.dark.why-section .link-arrow:hover { color: var(--sun); border-bottom-color: var(--sun); }
+
+/* ============================================================
+   CALM THEME: simple and aesthetic
+   Delete this whole block to go back to the old look.
+   ============================================================ */
+
+/* 1. Quiet neutral palette (light mode only, dark mode untouched) */
+:root:not([data-theme='dark']) {
+  --bg: #fafaf8;
+  --ink: #15171f;
+  --ink-soft: #4b5063;
+  --muted: #80849a;
+  --line: #e8e8ec;
+  --dark-bg: #15171f;
+}
+
+/* 2. Typography: lighter weights, more air */
+h1, h2, h3, h4 { font-weight: 600; }
+h1, h2, .hero-title, .page-title { letter-spacing: -0.035em; }
+.logo, .footer-brand, .stat-value, .trust-item strong, .rating-big, .step-num,
+.timeline-year, .pull, .compare-vs, .project-name, .case-title-on { font-weight: 600; }
+.lead { color: var(--ink-soft); font-size: 20px; }
+.section { padding: 112px 0; }
+@media (max-width: 760px) { .section { padding: 72px 0; } }
+
+/* 3. Navbar: calmer links, solid Contact button, no progress bar */
+.navbar.scrolled { box-shadow: none; }
+.nav-progress { display: none; }
+.nav a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.nav a.active,
+[data-theme='dark'] .nav a.active { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+.nav-cta, .nav a.nav-cta, .nav a.nav-cta:hover { background: var(--ink); color: var(--bg); box-shadow: none; }
+.nav-cta:hover { transform: translateY(-1px); box-shadow: none; }
+
+/* 4. Hero: no glows, no floating chips, no hard shadow */
+.hero::before { display: none; }
+.float-chip { display: none; }
+.hero-video {
+  animation: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -36px rgba(21, 23, 31, 0.35);
+}
+
+/* 5. Inner page header: plain, with a hairline */
+.ph-grid, .ph-blobs { display: none; }
+.page-header { background: var(--bg); border-bottom: 1px solid var(--line); }
+.crumbs, [data-theme='dark'] .crumbs { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.page-title .word.accent,
+[data-theme='dark'] .page-title .word.accent { background: none; color: var(--accent-text); }
+
+/* 6. Numbers: plain text instead of gradient text */
+.trust-bar { box-shadow: none; border-radius: 18px; }
+.trust-item strong, .stat-value { background: none; color: var(--ink); }
+.stat { border-left: 0; padding-left: 0; }
+
+/* 7. Cards: flat, 1px border, one radius, no shadows */
+.line-card, .line-card.light, .line-card:not(.light):nth-child(n) {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: none;
+}
+.line-card:hover { transform: translateY(-3px); box-shadow: none; }
+.service-row, .service-row:nth-child(n) { border-top-color: var(--line); border-top-width: 1px; }
+.review, .plan, .case-card, .compare-col, .svc-card, .faq-item, .modal, .project-visual { border-radius: 16px; box-shadow: none; }
+.review:hover, .plan:hover, .case-card:hover, .svc-card:hover,
+.project-card:hover .project-visual, .faq-item[open] { box-shadow: none; }
+.icon-tile { border-radius: 14px; }
+.line-card:hover .icon-tile, .how-step:hover .icon-tile { transform: none; }
+
+/* 8. Dark sections: flat colour, no gradients, no dotted grid */
+.section.dark .line-card,
+.section.dark .line-card.light:nth-child(n) { background: transparent; border: 1px solid rgba(255, 255, 255, 0.14); }
+html body .section.dark.why-section { background: var(--dark-bg); }
+html body .section.dark.why-section::before { display: none; }
+html body .section.dark.why-section .line-card,
+html body .section.dark.why-section .line-card.light:nth-child(n) {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+html body .section.dark.why-section .line-card:hover { background: rgba(255, 255, 255, 0.05); }
+
+/* 9. Buttons: no sheen, no shadow */
+.btn::after { display: none; }
+.btn-dark { box-shadow: none; }
+
+/* 10. Headings: remove bars and gradient rules */
+.eyebrow::before { display: none; }
+.section-head h2::after, .section-head > div > h2::after { display: none; }
+.section-head h2, .section-head > div > h2 { padding-bottom: 0; }
+
+/* 11. Marquee: light strip instead of a heavy dark band */
+.marquee, [data-theme='dark'] .marquee { background: transparent; color: var(--muted); border-block: 1px solid var(--line); padding: 18px 0; }
+.marquee-item { font-weight: 600; font-size: clamp(20px, 2.4vw, 28px); }
+.marquee-dot { background: var(--line); }
+
+/* 12. CTA and footer: flat */
+.cta { background: var(--dark-bg); color: var(--on-dark); }
+.cta::before { display: none; }
+.footer::before { display: none; }
+.footer { background-image: none; }
+.footer-badge i { animation: none; }
+
+/* 13. Less noise */
+.cursor { display: none !important; }
+.whatsapp::after { display: none; }
+.whatsapp { box-shadow: 0 8px 20px -10px rgba(18, 140, 70, 0.6); }
+
+/* ---------- Language switcher ---------- */
+.lang-switcher { position: relative; }
+.tool-btn.lang-btn { width: auto; min-width: 42px; padding: 0 12px; border-radius: 999px; gap: 6px; display: inline-flex; align-items: center; }
+.lang-code { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+.lang-menu { min-width: 180px; }
+
+/* Hide Google's top banner and keep the page from shifting down */
+.goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+font { background: transparent !important; box-shadow: none !important; }
+
+/* Hindi needs a font with Devanagari glyphs */
+:root {
+  --display: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --body: 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+/* Language list: name + countries */
+.lang-menu { min-width: 230px; }
+.lang-item { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+.lang-name { font-weight: 700; font-size: 16px; }
+.lang-regions { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+
+/* Chinese needs a CJK font as a fallback (system fonts usually cover it) */
+:root {
+  --display: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Devanagari', 'Noto Sans SC', system-ui, sans-serif;
+  --body: 'DM Sans', 'Noto Sans Devanagari', 'Noto Sans SC', system-ui, sans-serif;
+}

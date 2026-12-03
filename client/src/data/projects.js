@@ -122,7 +122,7 @@ const projects = [
     results: ['16:9 and 9:16 versions', 'Colour graded', 'Sound mixed'],
     video: '/groovy.mp4',               // public folder mein jahan file hai wahi path
     image: '/groovy.png',         // cover image (recommended)
-    vertical: false,                        // Reel / Shorts ho to true
+    vertical: true,                        // Reel / Shorts ho to true
     link: '',
     color: '#FF6A4D', textColor: '#0C1230', accent: '#FFD66B'
   },
@@ -217,6 +217,39 @@ const projects = [
    link: "https://timallenproperties.com/",   // optional: live website, or '' to hide the button
    image: '/tim.png',    // optional: screenshot, or '' to use the colour card
    },
+
+   {
+    slug: 'techsipre',
+    category: 'Video Editing',              // ye line zaroori hai
+    name: 'Need a Website?',
+    sector: 'development',
+    title: 'Need a Website, Everything is shorted with Techspire',
+    summary: 'Fast cuts, motion text and sound design for Instagram and YouTube.',
+    tags: ['Reel', 'Motion'],
+    results: ['16:9 and 9:16 versions', 'Colour graded', 'Sound mixed'],
+    video: '/techspire.mp4',               // public folder mein jahan file hai wahi path
+    image: '/techspiresolutions.png',         // cover image (recommended)
+    vertical: true,                        // Reel / Shorts ho to true
+    link: '',
+    color: '#FF6A4D', textColor: '#0C1230', accent: '#FFD66B'
+  },
+
+  {
+    slug: 'techsipre-solution',
+    category: 'Video Editing',              // ye line zaroori hai
+    name: 'Need a Website?',
+    sector: 'development',
+    title: 'Need a Website, Everything is shorted with Techspire',
+    summary: 'Fast cuts, motion text and sound design for Instagram and YouTube.',
+    tags: ['Reel', 'Motion'],
+    results: ['16:9 and 9:16 versions', 'Colour graded', 'Sound mixed'],
+    video: '/techspiresolutions.mp4',               // public folder mein jahan file hai wahi path
+    image: '/techspire.png',         // cover image (recommended)
+    vertical: true,                        // Reel / Shorts ho to true
+    link: '',
+    color: '#FF6A4D', textColor: '#0C1230', accent: '#FFD66B'
+  },
+
 ];
 
 export default projects;

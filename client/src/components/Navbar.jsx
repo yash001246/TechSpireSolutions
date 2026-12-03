@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import ThemeSwitcher from './ThemeSwitcher.jsx';
+import LanguageSwitcher from './LanguageSwitcher.jsx';
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -70,7 +71,7 @@ export default function Navbar() {
           onClick={() => setOpen(false)}
         >
           <img className="logo-img" src="/logo.png" alt="" width="44" height="44" />
-          <span className="mask"><span className="mask-in">TechSpire</span></span>
+          <span className="mask"><span className="mask-in" translate="no">TechSpire</span></span>
         </Link>
 
         <nav id="site-nav" className={open ? 'nav open' : 'nav'} aria-label="Main">
@@ -93,6 +94,7 @@ export default function Navbar() {
 
         <div className="nav-right">
           <ThemeSwitcher />
+          <LanguageSwitcher />
           <Link to="/contact" className="nav-cta nav-cta-desktop">
             Contact us <span aria-hidden="true">→</span>
           </Link>

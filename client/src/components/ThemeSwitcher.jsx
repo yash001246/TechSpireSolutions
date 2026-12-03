@@ -1,11 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-
-const palettes = [
-  { id: 'indigo', name: 'Indigo', colors: ['#3d4bff', '#ff6a4d', '#ffd66b'] },
-  { id: 'emerald', name: 'Emerald', colors: ['#0b8a67', '#ff7a45', '#ffd166'] },
-  { id: 'sunset', name: 'Sunset', colors: ['#e5502a', '#8b5cf6', '#ffc857'] },
-  { id: 'violet', name: 'Violet', colors: ['#7c3aed', '#ec4899', '#fde68a'] }
-];
+import { useEffect, useState } from 'react';
 
 const root = document.documentElement;
 
@@ -17,51 +10,32 @@ const save = (key, value) => {
   }
 };
 
-// Light / dark toggle and a colour palette picker.
+// Light / dark toggle.
 // The saved choice is applied by a small script in index.html, so the page never flashes the wrong theme.
 export default function ThemeSwitcher() {
   const [theme, setTheme] = useState(root.getAttribute('data-theme') || 'light');
-  const [palette, setPalette] = useState(root.getAttribute('data-palette') || 'indigo');
-  const [open, setOpen] = useState(false);
-  const box = useRef(null);
 
-  const fade = () => {
-    root.classList.add('theme-fade');
-    window.setTimeout(() => root.classList.remove('theme-fade'), 500);
-  };
+  // The colour palette picker was removed: reset any saved palette back to the default (Indigo)
+  useEffect(() => {
+    root.removeAttribute('data-palette');
+    try {
+      localStorage.removeItem('ts-palette');
+    } catch (err) {
+      /* ignore */
+    }
+  }, []);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
-    fade();
+    root.classList.add('theme-fade');
+    window.setTimeout(() => root.classList.remove('theme-fade'), 500);
     root.setAttribute('data-theme', next);
     save('ts-theme', next);
     setTheme(next);
   };
 
-  const choosePalette = (id) => {
-    fade();
-    root.setAttribute('data-palette', id);
-    save('ts-palette', id);
-    setPalette(id);
-    setOpen(false);
-  };
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onClick = (e) => {
-      if (box.current && !box.current.contains(e.target)) setOpen(false);
-    };
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
-    document.addEventListener('mousedown', onClick);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onClick);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
-
   return (
-    <div className="theme-tools" ref={box}>
+    <div className="theme-tools">
       <button
         className="tool-btn"
         onClick={toggleTheme}
@@ -76,38 +50,6 @@ export default function ThemeSwitcher() {
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
         </svg>
       </button>
-
-      <button
-        className="tool-btn"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-haspopup="true"
-        aria-label="Choose colour palette"
-        title="Colour palette"
-      >
-        <span className="swatch-dot" aria-hidden="true" />
-      </button>
-
-      {open && (
-        <div className="palette-menu" role="group" aria-label="Colour palette">
-          <h4>Colour palette</h4>
-          {palettes.map((p) => (
-            <button
-              key={p.id}
-              className="palette-option"
-              aria-pressed={palette === p.id}
-              onClick={() => choosePalette(p.id)}
-            >
-              <span className="palette-swatches" aria-hidden="true">
-                {p.colors.map((c) => (
-                  <span key={c} style={{ background: c }} />
-                ))}
-              </span>
-              {p.name}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

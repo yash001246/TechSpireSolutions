@@ -471,7 +471,7 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(61, 75, 2
 .case h3 { font-size: 22px; }
 .case .ticks { margin-top: 4px; }
 
-/* ---------- Service pages: add to the END of client/src/styles.css ---------- */
+/* ---------- Service pages ---------- */
 
 /* List of services with a short summary and an arrow */
 .svc-list { display: flex; flex-direction: column; }
@@ -532,7 +532,7 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(61, 75, 2
 .project-sector { left: 24px; top: 22px; padding: 6px 14px; border: 1.5px solid; border-radius: 999px; font-size: 12px; }
 .project-go { position: absolute; right: 22px; top: 18px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; font-size: 20px; font-weight: 700; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1); z-index: 2; }
 .project-shape { top: -80px; right: -80px; bottom: auto; width: 280px; height: 280px; }
-.project-visual:hover .project-visual:hover .project-go { transform: rotate(45deg) scale(1.08); }
+.project-visual:hover .project-go { transform: rotate(45deg) scale(1.08); }
 .project-name { z-index: 2; }
 
 .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
@@ -1249,21 +1249,40 @@ html body .section.dark.why-section .link-arrow { color: #fff; border-bottom-col
 html body .section.dark.why-section .link-arrow:hover { color: var(--sun); border-bottom-color: var(--sun); }
 
 /* ============================================================
-   CALM THEME: simple and aesthetic
-   Delete this whole block to go back to the old look.
+   CALM + REALISTIC
+   Delete everything from here to the end of the file to go back
+   to the previous look.
    ============================================================ */
 
-/* 1. Quiet neutral palette (light mode only, dark mode untouched) */
+/* 1. Warm paper palette (light mode only) */
 :root:not([data-theme='dark']) {
-  --bg: #fafaf8;
-  --ink: #15171f;
-  --ink-soft: #4b5063;
+  --bg: #f8f7f4;
+  --ink: #17181f;
+  --ink-soft: #4c5062;
   --muted: #80849a;
-  --line: #e8e8ec;
-  --dark-bg: #15171f;
+  --line: #e7e5df;
+  --dark-bg: #17181f;
 }
 
-/* 2. Typography: lighter weights, more air */
+/* 2. Realistic soft shadows: light comes from above, shadows are layered */
+:root {
+  --shadow-sm: 0 1px 1px rgba(23, 24, 31, 0.04), 0 2px 5px rgba(23, 24, 31, 0.05);
+  --shadow-md: 0 1px 2px rgba(23, 24, 31, 0.04), 0 4px 10px rgba(23, 24, 31, 0.05), 0 16px 32px -12px rgba(23, 24, 31, 0.14);
+  --shadow-lg: 0 2px 4px rgba(23, 24, 31, 0.05), 0 14px 28px -8px rgba(23, 24, 31, 0.10), 0 40px 70px -24px rgba(23, 24, 31, 0.28);
+}
+[data-theme='dark'] {
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 30px 70px -26px rgba(0, 0, 0, 0.85);
+}
+
+/* 3. Very fine paper grain on the page background (light mode only) */
+:root:not([data-theme='dark']) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* 4. Typography: lighter, calmer, more air */
 h1, h2, h3, h4 { font-weight: 600; }
 h1, h2, .hero-title, .page-title { letter-spacing: -0.035em; }
 .logo, .footer-brand, .stat-value, .trust-item strong, .rating-big, .step-num,
@@ -1272,97 +1291,145 @@ h1, h2, .hero-title, .page-title { letter-spacing: -0.035em; }
 .section { padding: 112px 0; }
 @media (max-width: 760px) { .section { padding: 72px 0; } }
 
-/* 3. Navbar: calmer links, solid Contact button, no progress bar */
-.navbar.scrolled { box-shadow: none; }
+/* 5. Navbar: quiet pills, solid Contact button, no progress bar */
+.navbar.scrolled { box-shadow: 0 8px 24px -18px rgba(23, 24, 31, 0.35); }
 .nav-progress { display: none; }
 .nav a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .nav a.active,
 [data-theme='dark'] .nav a.active { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
-.nav-cta, .nav a.nav-cta, .nav a.nav-cta:hover { background: var(--ink); color: var(--bg); box-shadow: none; }
-.nav-cta:hover { transform: translateY(-1px); box-shadow: none; }
-
-/* 4. Hero: no glows, no floating chips, no hard shadow */
-.hero::before { display: none; }
-.float-chip { display: none; }
-.hero-video {
-  animation: none;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 30px 60px -36px rgba(21, 23, 31, 0.35);
+.nav-cta, .nav a.nav-cta, .nav a.nav-cta:hover {
+  background: var(--ink); color: var(--bg);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
+.nav-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
 
-/* 5. Inner page header: plain, with a hairline */
+/* 6. Hero: no glows or floating chips; the video sits in a real browser window */
+.hero::before, .float-chip { display: none; }
+.hero-media {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+.hero-media::before {
+  content: '';
+  display: block;
+  height: 36px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 18px 50%, #ff5f57 0 5px, transparent 5.5px),
+    radial-gradient(circle at 36px 50%, #febc2e 0 5px, transparent 5.5px),
+    radial-gradient(circle at 54px 50%, #28c840 0 5px, transparent 5.5px),
+    color-mix(in srgb, var(--bg) 70%, var(--white));
+}
+.hero-video { display: block; width: 100%; border: 0; border-radius: 0; box-shadow: none; animation: none; }
+
+/* 7. Inner page header: plain, with a hairline */
 .ph-grid, .ph-blobs { display: none; }
 .page-header { background: var(--bg); border-bottom: 1px solid var(--line); }
 .crumbs, [data-theme='dark'] .crumbs { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .page-title .word.accent,
 [data-theme='dark'] .page-title .word.accent { background: none; color: var(--accent-text); }
 
-/* 6. Numbers: plain text instead of gradient text */
-.trust-bar { box-shadow: none; border-radius: 18px; }
+/* 8. Numbers: plain text, no gradient */
 .trust-item strong, .stat-value { background: none; color: var(--ink); }
 .stat { border-left: 0; padding-left: 0; }
 
-/* 7. Cards: flat, 1px border, one radius, no shadows */
-.line-card, .line-card.light, .line-card:not(.light):nth-child(n) {
+/* 9. Cards: one radius, hairline border, soft realistic elevation */
+.line-card, .line-card.light, .line-card:not(.light):nth-child(n),
+.review, .plan, .case-card, .svc-card, .faq-item, .trust-bar, .compare-col, .modal {
   border: 1px solid var(--line);
   border-radius: 16px;
-  box-shadow: none;
+  box-shadow: var(--shadow-sm);
 }
-.line-card:hover { transform: translateY(-3px); box-shadow: none; }
-.service-row, .service-row:nth-child(n) { border-top-color: var(--line); border-top-width: 1px; }
-.review, .plan, .case-card, .compare-col, .svc-card, .faq-item, .modal, .project-visual { border-radius: 16px; box-shadow: none; }
-.review:hover, .plan:hover, .case-card:hover, .svc-card:hover,
-.project-card:hover .project-visual, .faq-item[open] { box-shadow: none; }
+.review, .case-card, .svc-card, .faq-item, .trust-bar { background: var(--white); }
+.section.white .line-card { background: var(--bg); }
+.plan.featured { border-color: transparent; }
+.founder-quote { box-shadow: var(--shadow-sm); }
+.modal { box-shadow: var(--shadow-lg); }
+.trust-bar { box-shadow: var(--shadow-md); }
+.line-card:hover, .review:hover, .plan:hover, .case-card:hover, .svc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.faq-item[open] { box-shadow: var(--shadow-md); border-color: var(--line); }
+.service-row, .service-row:nth-child(n) { border-top: 1px solid var(--line); }
 .icon-tile { border-radius: 14px; }
 .line-card:hover .icon-tile, .how-step:hover .icon-tile { transform: none; }
 
-/* 8. Dark sections: flat colour, no gradients, no dotted grid */
+/* 10. Photos and screenshots: soft frame, gentle zoom */
+.project-visual, .person-art, .founder-photo { border-radius: 16px; box-shadow: var(--shadow-md); }
+.project-visual { border: 1px solid var(--line); }
+.project-card:hover .project-visual { box-shadow: var(--shadow-lg); }
+.project-visual.has-image::after,
+.case-media.has-image::after { background: linear-gradient(180deg, rgba(23, 24, 31, 0.18), transparent 40%, rgba(23, 24, 31, 0.6)); }
+
+/* Arrow button on project cards (an empty one is hidden, so no stray white circle) */
+.project-go { background: rgba(255, 255, 255, 0.92); color: var(--ink); line-height: 1; box-shadow: var(--shadow-sm); }
+.project-go:empty { display: none; }
+.project-visual:hover .project-go { transform: translate(3px, -3px) scale(1.08); background: var(--sun); }
+
+/* 11. Dark sections: flat colour, no gradients, no dotted grid */
 .section.dark .line-card,
-.section.dark .line-card.light:nth-child(n) { background: transparent; border: 1px solid rgba(255, 255, 255, 0.14); }
+.section.dark .line-card.light:nth-child(n) { background: transparent; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: none; }
 html body .section.dark.why-section { background: var(--dark-bg); }
 html body .section.dark.why-section::before { display: none; }
 html body .section.dark.why-section .line-card,
 html body .section.dark.why-section .line-card.light:nth-child(n) {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: none;
+  background: transparent; border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
 }
 html body .section.dark.why-section .line-card:hover { background: rgba(255, 255, 255, 0.05); }
 
-/* 9. Buttons: no sheen, no shadow */
+/* 12. Buttons: a real "press" feel */
 .btn::after { display: none; }
-.btn-dark { box-shadow: none; }
+.btn-dark { box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+.btn:hover { box-shadow: var(--shadow-md); }
+.btn:active { transform: translateY(0); box-shadow: var(--shadow-sm); }
+.btn-outline:hover { box-shadow: none; }
 
-/* 10. Headings: remove bars and gradient rules */
+/* 13. Forms */
+input, select, textarea { border-width: 1px; border-radius: 12px; box-shadow: inset 0 1px 2px rgba(23, 24, 31, 0.04); }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 14%, transparent); }
+
+/* 14. Headings: no bars or gradient rules */
 .eyebrow::before { display: none; }
 .section-head h2::after, .section-head > div > h2::after { display: none; }
 .section-head h2, .section-head > div > h2 { padding-bottom: 0; }
 
-/* 11. Marquee: light strip instead of a heavy dark band */
+/* 15. Marquee: a light strip */
 .marquee, [data-theme='dark'] .marquee { background: transparent; color: var(--muted); border-block: 1px solid var(--line); padding: 18px 0; }
 .marquee-item { font-weight: 600; font-size: clamp(20px, 2.4vw, 28px); }
 .marquee-dot { background: var(--line); }
 
-/* 12. CTA and footer: flat */
+/* 16. CTA and footer: flat */
 .cta { background: var(--dark-bg); color: var(--on-dark); }
-.cta::before { display: none; }
-.footer::before { display: none; }
+.cta::before, .footer::before { display: none; }
 .footer { background-image: none; }
 .footer-badge i { animation: none; }
 
-/* 13. Less noise */
+/* 17. Less noise */
 .cursor { display: none !important; }
 .whatsapp::after { display: none; }
-.whatsapp { box-shadow: 0 8px 20px -10px rgba(18, 140, 70, 0.6); }
+.whatsapp { box-shadow: var(--shadow-md); }
+.to-top { box-shadow: var(--shadow-md); }
 
-/* ---------- Language switcher ---------- */
+/* ============================================================
+   Language switcher + fonts for Hindi and Chinese
+   ============================================================ */
+:root {
+  --display: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Devanagari', 'Noto Sans SC', system-ui, sans-serif;
+  --body: 'DM Sans', 'Noto Sans Devanagari', 'Noto Sans SC', system-ui, sans-serif;
+}
+
 .lang-switcher { position: relative; }
 .tool-btn.lang-btn { width: auto; min-width: 42px; padding: 0 12px; border-radius: 999px; gap: 6px; display: inline-flex; align-items: center; }
 .lang-code { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
-.lang-menu { min-width: 180px; }
+.lang-menu { min-width: 230px; }
+.lang-item { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+.lang-name { font-weight: 700; font-size: 16px; }
+.lang-regions { font-size: 12.5px; font-weight: 500; color: var(--muted); }
 
 /* Hide Google's top banner and keep the page from shifting down */
 .goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
@@ -1370,20 +1437,3 @@ body { top: 0 !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
 font { background: transparent !important; box-shadow: none !important; }
 
-/* Hindi needs a font with Devanagari glyphs */
-:root {
-  --display: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
-  --body: 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
-}
-
-/* Language list: name + countries */
-.lang-menu { min-width: 230px; }
-.lang-item { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
-.lang-name { font-weight: 700; font-size: 16px; }
-.lang-regions { font-size: 12.5px; font-weight: 500; color: var(--muted); }
-
-/* Chinese needs a CJK font as a fallback (system fonts usually cover it) */
-:root {
-  --display: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Devanagari', 'Noto Sans SC', system-ui, sans-serif;
-  --body: 'DM Sans', 'Noto Sans Devanagari', 'Noto Sans SC', system-ui, sans-serif;
-}

@@ -225,7 +225,7 @@ export default function Home() {
             <Link to="/portfolio" className="link-arrow">See full portfolio</Link>
           </div>
           <div className="case-grid">
-            {projects.slice(0, 3).map((p, i) => {
+            {projects.slice(0, 4).map((p, i) => {
               const thumb = getThumb(p);
               const hasImage = Boolean(thumb);
               return (

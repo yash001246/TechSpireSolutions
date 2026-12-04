@@ -1437,3 +1437,245 @@ body { top: 0 !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
 font { background: transparent !important; box-shadow: none !important; }
 
+/* ---------- Navbar: logo + buttons ALWAYS on one line (phones and tablets) ---------- */
+@media (max-width: 1100px) {
+  .navbar-inner { flex-wrap: nowrap; gap: 8px; }
+  .logo { flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+  .nav-right { flex: 0 0 auto; margin-left: auto; order: 0; }
+
+  /* The opened menu floats below the bar, so it never pushes the buttons to a second row */
+  .nav {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: max(20px, env(safe-area-inset-left, 0px));
+    right: max(20px, env(safe-area-inset-right, 0px));
+    width: auto;
+    margin: 0;
+    order: 0;
+    z-index: 30;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar-inner { gap: 6px; }
+  .logo { font-size: 20px; gap: 8px; }
+  .logo-img { width: 34px; height: 34px; }
+
+  .nav-right { gap: 8px; }
+  .theme-tools { gap: 6px; margin-left: 0; }
+  .tool-btn { width: 38px; height: 38px; }
+  .tool-btn.lang-btn { min-width: 38px; padding: 0 10px; gap: 5px; }
+  .tool-btn svg { width: 18px; height: 18px; }
+  .lang-code { font-size: 12px; }
+  .menu-toggle { width: 38px; height: 38px; }
+}
+
+/* Very small phones: the language button shows only the globe icon */
+@media (max-width: 400px) {
+  .logo { font-size: 18px; gap: 6px; }
+  .logo-img { width: 30px; height: 30px; }
+  .lang-code { display: none; }
+  .tool-btn.lang-btn { width: 38px; padding: 0; }
+}
+
+/* Center the globe icon inside its button (same as the sun button) */
+.tool-btn.lang-btn {
+  justify-content: center;
+  align-items: center;
+}
+.tool-btn.lang-btn svg { flex: none; margin: 0; }
+
+@media (max-width: 400px) {
+  .tool-btn.lang-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    gap: 0;
+    border-radius: 50%;
+  }
+}
+
+/* ============================================================
+   Navbar: clean bar, text links with a sliding underline
+   Delete this block to go back to the previous navbar.
+   ============================================================ */
+
+/* 1. The bar: light frosted glass with a hairline underneath */
+.navbar,
+[data-theme='dark'] .navbar {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid var(--line);
+}
+[data-theme='dark'] .navbar { background: rgba(11, 16, 32, 0.86); }
+.navbar.scrolled,
+[data-theme='dark'] .navbar.scrolled {
+  border-bottom-color: var(--line);
+  box-shadow: 0 12px 28px -22px rgba(23, 24, 31, 0.4);
+}
+.navbar-inner { padding-block: 14px; }
+
+/* 2. Reading-progress hairline at the bottom of the bar */
+.nav-progress { display: block; height: 2px; bottom: -1px; background: var(--ink); opacity: 0.85; }
+
+/* 3. Logo */
+.logo { font-weight: 600; letter-spacing: -0.02em; }
+
+/* 4. Desktop links: plain text, underline slides in on hover, stays on the active page */
+@media (min-width: 1101px) {
+  .nav { gap: 2px; }
+  .nav a,
+  .nav a.active,
+  [data-theme='dark'] .nav a.active {
+    position: relative;
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: none;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .nav a:hover,
+  .nav a.active,
+  [data-theme='dark'] .nav a.active { background: none; color: var(--ink); }
+  .nav a::after {
+    display: block;
+    content: '';
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    bottom: 3px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+  .nav a:hover::after,
+  .nav a.active::after { transform: scaleX(1); transform-origin: left; }
+}
+
+/* 5. Contact button and round tools: solid, quiet, slightly raised */
+.nav-cta, .nav a.nav-cta, .nav a.nav-cta:hover {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.tool-btn {
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.tool-btn:hover { border-color: color-mix(in srgb, var(--ink) 30%, var(--line)); transform: translateY(-1px); }
+.menu-toggle { box-shadow: var(--shadow-sm); }
+
+/* 6. Opened menu on phones and tablets: a clean card under the bar */
+@media (max-width: 1100px) {
+  .nav {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+  }
+  .nav a { color: var(--ink); }
+  .nav a.active,
+  [data-theme='dark'] .nav a.active { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a::after { transition: none; }
+}
+
+/* Home showcase: 4 projects in a 2 x 2 grid */
+.home-grid:has(> .project-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .home-grid:has(> .project-card) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ============================================================
+   Home: "How we work" and "Core services" (minimal)
+   Delete this block to go back to the previous look.
+   ============================================================ */
+
+/* ---- Icons: plain line icons, no boxes ---- */
+html body .section .how-grid .how-step .icon-tile,
+html body .section .home-grid .line-card .icon-tile {
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  transform: none;
+  transition: color 0.25s ease;
+}
+.how-step .icon,
+.home-grid .line-card .icon { width: 28px; height: 28px; stroke-width: 1.6; }
+html body .section .how-grid .how-step:hover .icon-tile,
+html body .section .home-grid .line-card:hover .icon-tile { background: none; color: var(--blue); }
+
+/* ---- How we work: four columns, each with a hairline and a small dark mark ---- */
+.how-grid { gap: 0 40px; }
+.how-grid::before { display: none; }
+.how-step:not(:last-child)::after { display: none; }
+.how-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 26px 0 0;
+  border-top: 1px solid var(--line);
+}
+.how-step::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background: var(--ink);
+}
+.how-step .how-num {
+  order: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.how-step .icon-tile { order: 1; margin-top: 6px; }
+.how-step h3 { order: 2; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.how-step > p { order: 3; max-width: 30ch; color: var(--muted); font-size: 15.5px; line-height: 1.65; }
+@media (max-width: 960px) {
+  .how-grid { gap: 40px 32px; }
+}
+
+/* ---- Core services: quiet white cards, hairline border, nothing else ---- */
+html body .section .home-grid .line-card:nth-child(n) {
+  gap: 10px;
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+  transform: none;
+  transition: border-color 0.25s ease;
+}
+html body .section .home-grid .line-card:nth-child(n):hover {
+  border-color: color-mix(in srgb, var(--ink) 35%, var(--line));
+  box-shadow: none;
+  transform: none;
+}
+.home-grid .line-card .icon-tile { margin-bottom: 14px; }
+.home-grid .line-card h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.home-grid .line-card p { color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+@media (max-width: 760px) {
+  html body .section .home-grid .line-card:nth-child(n) { padding: 24px; }
+}

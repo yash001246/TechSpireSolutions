@@ -1679,3 +1679,73 @@ html body .section .home-grid .line-card:nth-child(n):hover {
 @media (max-width: 760px) {
   html body .section .home-grid .line-card:nth-child(n) { padding: 24px; }
 }
+
+/* ============================================================
+   Services loop (home, under the hero)
+   ============================================================ */
+.svc-marquee {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+}
+.svc-marquee-mask {
+  padding: 20px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.svc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: svcLoop 45s linear infinite;
+}
+.svc-marquee:hover .svc-marquee-track { animation-play-state: paused; }
+.svc-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.svc-marquee-group li { display: inline-flex; align-items: center; }
+.svc-marquee-group li::after {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin: 0 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.svc-marquee-group a {
+  white-space: nowrap;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink-soft);
+  transition: color 0.25s ease;
+}
+.svc-marquee-group a:hover { opacity: 1; color: var(--ink); }
+@keyframes svcLoop { to { transform: translateX(-50%); } }
+
+@media (max-width: 760px) {
+  .svc-marquee-mask { padding: 16px 0; }
+  .svc-marquee-group a { font-size: 17px; }
+  .svc-marquee-group li::after { margin: 0 22px; }
+  .svc-marquee-track { animation-duration: 36s; }
+}
+
+/* Reduced motion: no loop, just a wrapped list */
+@media (prefers-reduced-motion: reduce) {
+  .svc-marquee-track { width: auto; animation: none; }
+  .svc-marquee-mask { -webkit-mask-image: none; mask-image: none; padding: 20px 20px; }
+  .svc-marquee-group { flex-wrap: wrap; justify-content: center; gap: 8px 0; }
+  .svc-marquee-group[aria-hidden='true'] { display: none; }
+}
+
+/* Spacing around the services loop */
+.hero:has(+ .svc-marquee) { padding-bottom: 64px; }
+.svc-marquee + .trust { margin-top: 0; padding-top: 48px; }
+.trust + .svc-marquee { margin-top: 8px; }

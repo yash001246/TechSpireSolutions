@@ -3,6 +3,7 @@ import Stars from '../components/Stars.jsx';
 import CountUp from '../components/CountUp.jsx';
 import Faq from '../components/Faq.jsx';
 import Icon from '../components/Icon.jsx';
+import ServicesMarquee from '../components/ServicesMarquee.jsx';
 import useFeedback from '../hooks/useFeedback.js';
 import useProjects from '../hooks/useProjects.js';
 import company, { reasons } from '../data/company.js';
@@ -130,6 +131,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Services loop: the top 6 services, scrolling non-stop under the numbers */}
+      <ServicesMarquee />
 
       {/* 2. Company about */}
       <section className="section white">

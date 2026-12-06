@@ -5,7 +5,6 @@ import Footer from './components/Footer.jsx';
 import Cursor from './components/Cursor.jsx';
 import useScrollReveal from './hooks/useScrollReveal.js';
 import Home from './pages/Home.jsx';
-import Work from './pages/Work.jsx';
 import Services from './pages/Services.jsx';
 import Portfolio from './pages/Portfolio.jsx';
 import Process from './pages/Process.jsx';
@@ -33,7 +32,6 @@ export default function App() {
         <div key={pathname} className="page">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/work" element={<Work />} />
             <Route path="/services" element={<Services />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/process" element={<Process />} />

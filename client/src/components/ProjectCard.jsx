@@ -47,7 +47,7 @@ export default function ProjectCard({ project, onOpen }) {
           {actionLabel(project)} <span aria-hidden="true">&rarr;</span>
         </button>
       ) : (
-        <Link to="/work" className="project-link">
+        <Link to="/portfolio" className="project-link">
           See our work <span aria-hidden="true">&rarr;</span>
         </Link>
       )}

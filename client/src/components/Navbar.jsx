@@ -5,7 +5,6 @@ import LanguageSwitcher from './LanguageSwitcher.jsx';
 
 const links = [
   { to: '/', label: 'Home', end: true },
-  { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
   { to: '/portfolio', label: 'Portfolio' },
   { to: '/process', label: 'Process' },

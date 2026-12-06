@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import useProjects from '../hooks/useProjects.js';
@@ -70,7 +69,6 @@ export default function Portfolio() {
         <div className="container">
           <div className="section-head">
             <h2>{filter === 'All' ? 'Case studies' : filter}</h2>
-            <Link to="/work" className="link-arrow">Browse all work</Link>
           </div>
           {categories.length > 1 && (
             <div className="filters" role="group" aria-label="Filter projects">

@@ -1749,3 +1749,137 @@ html body .section .home-grid .line-card:nth-child(n):hover {
 .hero:has(+ .svc-marquee) { padding-bottom: 64px; }
 .svc-marquee + .trust { margin-top: 0; padding-top: 48px; }
 .trust + .svc-marquee { margin-top: 8px; }
+/* ============================================================
+   Advanced graphics (all code, no image files)
+   1. network background  2. tilt + glow cards  3. magnetic buttons
+   4. animated tech visual in page headers  5. aurora in dark sections
+   6. hero code glyphs  7. scroll progress effects
+   ============================================================ */
+
+/* 1. Network background: fixed behind all content */
+.bg-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+/* let it show through the hero and page headers */
+html body .hero,
+html body .page-header { background: transparent; }
+
+/* 2. Cards: 3D tilt and a glow that follows the mouse (set by useFX.js) */
+html body .fx-on.fx-on {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease, opacity 0.8s ease;
+  background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 13%, transparent), transparent 65%);
+  box-shadow: 0 26px 50px -28px rgba(12, 18, 48, 0.55);
+  z-index: 2;
+}
+.section.dark .fx-on.fx-on {
+  background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.1), transparent 65%);
+}
+
+/* Touch screens: a press effect instead of mouse tilt */
+html body .fx-press.fx-press {
+  transform: scale(0.975);
+  transition: transform 0.15s ease-out, opacity 0.8s ease;
+  background-image: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--blue) 16%, transparent), transparent 65%);
+}
+.section.dark .fx-press.fx-press { background-image: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 65%); }
+
+/* 3. Magnetic buttons */
+.btn { transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, translate 0.2s ease-out; }
+
+/* 4. Animated tech visual in page headers */
+.page-header.has-visual { isolation: isolate; }
+.ph-visual {
+  --s: min(380px, 30vw);
+  position: absolute; z-index: 0; top: 0; bottom: 0; margin-block: auto;
+  right: max(20px, calc((100% - 1280px) / 2 + 20px));
+  width: var(--s); height: var(--s);
+  pointer-events: none;
+}
+@media (min-width: 1101px) {
+  .page-header.has-visual .container { padding-right: calc(min(380px, 30vw) + 48px); }
+}
+/* Tablet and phone: the graphic sits under the text, smaller and centred */
+@media (max-width: 1100px) {
+  .ph-visual { --s: min(300px, 74vw); position: relative; top: auto; bottom: auto; right: auto; margin: 36px auto 0; }
+  .page-header.has-visual { padding-bottom: 56px; }
+}
+@media (max-width: 480px) {
+  .v-chip { font-size: 11px; padding: 6px 10px; }
+  .code-bar b { font-size: 10px; }
+}
+
+.ph-visual .orbit { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; overflow: visible; }
+.ph-visual .orbit circle:first-child { stroke: var(--blue); stroke-opacity: 0.35; stroke-width: 1.5; stroke-dasharray: 3 9; }
+.ph-visual .orbit-1 { animation: fx-spin 40s linear infinite; }
+.ph-visual .orbit-2 { inset: 12%; width: 76%; height: 76%; animation: fx-spin 26s linear infinite reverse; }
+.ph-visual .node { fill: var(--blue); }
+.ph-visual .n2, .ph-visual .n4 { fill: var(--coral); }
+.ph-visual .n3 { fill: var(--sun); }
+.ph-visual .orb-glow {
+  position: absolute; inset: 22%; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blue) 32%, transparent), transparent 68%);
+  filter: blur(14px); animation: fx-pulse 5s ease-in-out infinite;
+}
+.code-win {
+  position: absolute; left: 50%; top: 50%; width: 64%; margin: -17% 0 0 -32%;
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 30px 60px -30px rgba(12, 18, 48, 0.5);
+  animation: fx-float 6s ease-in-out infinite;
+}
+.code-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.code-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.code-bar i:nth-child(2) { background: #febc2e; }
+.code-bar i:nth-child(3) { background: #28c840; }
+.code-bar b { margin-left: 8px; font: 600 11px/1 ui-monospace, 'SF Mono', Consolas, monospace; color: var(--muted); }
+.code-body { position: relative; display: flex; flex-direction: column; gap: 9px; padding: 16px 14px 20px; }
+.code-line { display: block; height: 8px; border-radius: 4px; background: var(--c); opacity: 0.85; width: 0; animation: fx-type 8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.35s); }
+.code-caret { position: absolute; right: 16px; bottom: 12px; width: 8px; height: 14px; background: var(--blue); animation: fx-blink 1s steps(1) infinite; }
+.v-chip {
+  position: absolute; padding: 7px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line);
+  font: 700 13px/1 ui-monospace, 'SF Mono', Consolas, monospace; color: var(--ink);
+  box-shadow: 0 14px 28px -16px rgba(12, 18, 48, 0.45); animation: fx-float 5s ease-in-out infinite;
+}
+.v-chip-1 { top: 6%; left: 8%; color: var(--blue); animation-delay: -1s; }
+.v-chip-2 { right: 0; top: 30%; color: var(--coral); animation-delay: -2.5s; }
+.v-chip-3 { bottom: 10%; left: 14%; animation-delay: -3.5s; }
+
+/* 5. Aurora and dot grid inside dark sections */
+.section.dark { position: relative; overflow: hidden; isolation: isolate; }
+.section.dark::before {
+  content: ''; position: absolute; inset: -25%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 18% 28%, color-mix(in srgb, var(--blue) 42%, transparent), transparent 70%),
+    radial-gradient(34% 42% at 82% 72%, color-mix(in srgb, var(--coral) 26%, transparent), transparent 70%);
+  filter: blur(28px);
+  translate: 0 calc((var(--sp, 0.5) - 0.5) * -90px);
+  animation: fx-aurora 18s ease-in-out infinite alternate;
+}
+.section.dark::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(70% 90% at 50% 40%, #000, transparent);
+  mask-image: radial-gradient(70% 90% at 50% 40%, #000, transparent);
+  animation: fx-grid 24s linear infinite;
+}
+
+/* 6. Floating code glyphs behind the hero */
+.hero::after {
+  content: '</>';
+  position: absolute; z-index: 0; left: 46%; bottom: 8%; pointer-events: none;
+  font: 800 clamp(70px, 9vw, 140px)/1 ui-monospace, 'SF Mono', Consolas, monospace;
+  color: var(--blue); opacity: 0.07; animation: fx-float 9s ease-in-out infinite;
+}
+@media (max-width: 900px) { .hero::after { left: auto; right: 4%; bottom: 3%; font-size: 64px; opacity: 0.06; } }
+
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+@keyframes fx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes fx-pulse { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes fx-blink { 50% { opacity: 0; } }
+@keyframes fx-type { 0% { width: 0; } 22% { width: var(--w); } 85% { width: var(--w); } 100% { width: 0; } }
+@keyframes fx-aurora { 0% { transform: translate(-4%, -3%) scale(1); } 100% { transform: translate(5%, 4%) scale(1.12); } }
+@keyframes fx-grid { to { background-position: 30px 30px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-visual *, .ph-visual, .section.dark::before, .section.dark::after, .hero::after { animation: none !important; }
+  .code-line { width: var(--w); }
+}

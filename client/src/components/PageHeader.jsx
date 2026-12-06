@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
+import TechVisual from './TechVisual.jsx';
 
-// Shared hero for every inner page: breadcrumb, eyebrow pill, big title, intro.
+// Shared hero for every inner page: breadcrumb, eyebrow pill, big title, intro and an animated tech graphic.
 export default function PageHeader({ eyebrow, title, intro }) {
   const words = typeof title === 'string' ? title.split(' ') : null;
 
   return (
-    <section className="page-header">
+    <section className="page-header has-visual">
       <span className="ph-grid" aria-hidden="true" />
       <span className="ph-blobs" aria-hidden="true" />
       <div className="container">
@@ -31,6 +32,7 @@ export default function PageHeader({ eyebrow, title, intro }) {
         )}
         {intro && <p className="lead">{intro}</p>}
       </div>
+      <TechVisual />
     </section>
   );
 }

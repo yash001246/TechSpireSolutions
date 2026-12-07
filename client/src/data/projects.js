@@ -250,6 +250,59 @@ const projects = [
     color: '#FF6A4D', textColor: '#0C1230', accent: '#FFD66B'
   },
 
+  {
+    slug: 'work',
+    category: 'Video Editing',              // ye line zaroori hai
+    name: 'Need a Best Video For Editor?',
+    sector: 'development',
+    title: 'Need a Website, Everything is shorted with Techspire',
+    summary: 'Fast cuts, motion text and sound design for Instagram and YouTube.',
+    tags: ['Reel', 'Motion'],
+    results: ['16:9 and 9:16 versions', 'Colour graded', 'Sound mixed'],
+    video: '/work.mp4',               // public folder mein jahan file hai wahi path
+    image: '/work.png',         // cover image (recommended)
+    vertical: true,                        // Reel / Shorts ho to true
+    link: '',
+    color: '#FF6A4D', textColor: '#0C1230', accent: '#FFD66B'
+  },
+
+  {
+    slug: 'work-1',
+    category: 'Video Editing',              // ye line zaroori hai
+    name: 'Need a Best Video For Editor for your bussiness.',
+    sector: 'development',
+    title: 'Need a Website, Everything is shorted with Techspire',
+    summary: 'Fast cuts, motion text and sound design for Instagram and YouTube.',
+    tags: ['Reel', 'Motion'],
+    results: ['16:9 and 9:16 versions', 'Colour graded', 'Sound mixed'],
+    video: '/work-1.mp4',               // public folder mein jahan file hai wahi path
+    image: '/work-1.png',         // cover image (recommended)
+    vertical: true,                        // Reel / Shorts ho to true
+    link: '',
+    color: '#FF6A4D', textColor: '#0C1230', accent: '#FFD66B'
+  },
+
+  {
+  slug: 'graphics',        // har project ka alag, chhote akshar, space ki jagah -
+  category: 'Graphic Design',       // yahi filter ka button banata hai
+  name: 'Graphic Designs',
+  sector: 'Tech',
+ // year: '2026',
+  title: 'Logo and brand identity for a Bussiness',
+  summary: 'A logo, colour palette, menu and packaging that make the cafe easy to recognise.',
+  tags: ['Logo', 'Branding'],
+  results: ['Logo with 3 variations', 'Brand colour and font guide', 'Menu and packaging designs'],
+  link: '',                         // Behance ya Instagram ka link ho to daalo, nahi to ''
+  image: '/graphics.jpeg',   // card pe dikhne wali cover image
+  gallery: [
+    '/graphics.jpeg',
+    '/graphics-1.jpeg',
+   '/graphics-2.jpeg',
+   '/graphics-3.jpeg',
+  ],                                // card pe click karne pe popup mein ye saari images dikhengi
+  color: '#BFF0DC', textColor: '#0C1230', accent: '#FFD66B'
+},
+
 ];
 
 export default projects;

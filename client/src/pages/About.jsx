@@ -4,11 +4,33 @@ import PageHeader from '../components/PageHeader.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import company, { reasons, comparison } from '../data/company.js';
 import founder from '../data/founder.js';
+import team from '../data/team.js';
 
 const initials = company.founder
   .split(' ')
   .map((w) => w.charAt(0))
   .join('');
+
+const initialsOf = (name) => name.split(' ').map((w) => w.charAt(0)).join('').slice(0, 2);
+
+function Leader({ person, index }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <article className="leader">
+      <div className={`leader-photo lp${index % 3}`}>
+        {person.photo && !failed ? (
+          <img src={person.photo} alt={person.name} loading="lazy" onError={() => setFailed(true)} />
+        ) : (
+          <span className="leader-initials" aria-hidden="true">{initialsOf(person.name)}</span>
+        )}
+        <span className="leader-badge">{person.badge || person.role}</span>
+      </div>
+      <h3>{person.name}</h3>
+      <p className="leader-role">{person.role}, {company.name}</p>
+      {person.about && <p className="muted">{person.about}</p>}
+    </article>
+  );
+}
 
 export default function About() {
   const [photoFailed, setPhotoFailed] = useState(false);
@@ -129,6 +151,22 @@ export default function About() {
                 </div>
               ))}
             </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="team">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Leadership</div>
+              <h2>Meet the team behind TechSpire.</h2>
+            </div>
+          </div>
+          <div className="leaders">
+            {[{ name: company.founder, role: 'Founder', photo: founder.photo }, ...team].map((p, i) => (
+              <Leader key={p.name} person={p} index={i} />
+            ))}
           </div>
         </div>
       </section>

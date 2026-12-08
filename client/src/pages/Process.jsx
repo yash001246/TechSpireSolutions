@@ -1,14 +1,11 @@
 import PageHeader from '../components/PageHeader.jsx';
 import CallToAction from '../components/CallToAction.jsx';
-
-const steps = [
-  { title: 'Requirement analysis', text: 'Understanding client goals, target audience and business needs.' },
-  { title: 'Strategy and planning', text: 'Creating a structured roadmap with timelines and milestones.' },
-  { title: 'Design and development', text: 'Building high-performance, user-friendly and scalable solutions.' },
-  { title: 'Testing and QA', text: 'Ensuring security, speed and flawless functionality.' },
-  { title: 'Deployment and launch', text: 'Smooth project delivery with proper configuration.' },
-  { title: 'Maintenance and support', text: '24/7 monitoring, updates and long-term support.' }
-];
+import SectionHead from '../components/SectionHead.jsx';
+import Timeline from '../components/Timeline.jsx';
+import Icon from '../components/Icon.jsx';
+import TechMarquee from '../components/TechMarquee.jsx';
+import Faq from '../components/Faq.jsx';
+import { processSteps, needFromYou, principles } from '../data/extras.js';
 
 const faqs = [
   {
@@ -50,31 +47,54 @@ export default function Process() {
         intro="Every project follows the same six steps, so you always know what is happening and what comes next."
       />
 
+      {/* Timeline */}
       <section className="section white">
-        <div className="container steps">
-          {steps.map((s, i) => (
-            <div key={s.title} className="step">
-              <div className="step-num">{i + 1}</div>
-              <div>
-                <h2 className="h3">{s.title}</h2>
-                <p>{s.text}</p>
-              </div>
-            </div>
-          ))}
+        <div className="container">
+          <SectionHead eyebrow="Six steps" title="From idea to launch." text="Scroll down to follow a project from the first conversation to long-term support. Timings are typical and depend on your scope." />
+          <Timeline steps={processSteps} />
         </div>
       </section>
 
+      {/* How we work with you */}
       <section className="section">
         <div className="container">
-          <h2>Frequently asked questions</h2>
-          <div className="faq">
-            {faqs.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
+          <SectionHead eyebrow="Working together" title="What you can expect along the way." />
+          <div className="nx-grid four">
+            {principles.map((p) => (
+              <article key={p.title} className="nx-card">
+                <span className="nx-icon"><Icon name={p.icon} /></span>
+                <h3>{p.title}</h3>
+                <p className="muted">{p.text}</p>
+              </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* What we need */}
+      <section className="section dark nx-dark">
+        <div className="container nx-split">
+          <SectionHead light eyebrow="To get started" title="What we need from you." text="A little preparation helps us start faster and build exactly what you have in mind." />
+          <ul className="nx-checks">
+            {needFromYou.map((n) => (
+              <li key={n}>
+                <span className="nx-check" aria-hidden="true"><Icon name="check" /></span>
+                {n}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section tmq-section">
+        <TechMarquee />
+      </section>
+
+      {/* FAQ */}
+      <section className="section white">
+        <div className="container faq-wrap">
+          <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
+          <Faq items={faqs} />
         </div>
       </section>
 

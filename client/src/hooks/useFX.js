@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 //  4. A scroll progress value (--sp, 0 to 1) on every section, used by the CSS
 // Everything is switched off for touch screens and for visitors who prefer reduced motion.
 
-const TILT = '.line-card, .case-card, .review, .plan, .svc-card, .how-step, .stat, .trust-item, .faq-item';
+const TILT = '.line-card, .case-card, .review, .plan, .svc-card, .how-step, .stat, .trust-item, .faq-item, .nx-card, .nx-step, .tl-card, .tm-card';
 const MAGNET = '.btn';
 const PARALLAX = [
   ['.hero-media', 0.07],

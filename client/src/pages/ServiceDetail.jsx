@@ -2,6 +2,22 @@ import { Link, useParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import { services, getService } from '../data/services.js';
+import SectionHead from '../components/SectionHead.jsx';
+import Timeline from '../components/Timeline.jsx';
+import Faq from '../components/Faq.jsx';
+
+const deliverySteps = [
+  { title: 'Discuss and scope', text: 'We learn your goals and agree on what is included, the timeline and the cost.' },
+  { title: 'Plan and design', text: 'You review the plan, designs or drafts and approve them before we build.' },
+  { title: 'Build and test', text: 'We deliver in short cycles, show real progress and test everything.' },
+  { title: 'Launch and support', text: 'We go live, hand everything over and stay available after launch.' }
+];
+
+const detailFaqs = [
+  { q: 'How long does this take?', a: 'It depends on scope. After a short conversation we confirm the timeline in writing before we start.' },
+  { q: 'Can I add or change things later?', a: 'Yes. We can extend or adjust the work as your needs grow, and we keep the scope and cost clear each time.' },
+  { q: 'Will I get support after delivery?', a: 'Yes. We offer maintenance, updates and 24/7 customer assistance after launch.' }
+];
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -83,6 +99,20 @@ export default function ServiceDetail() {
           </div>
         </section>
       )}
+
+      <section className="section white">
+        <div className="container">
+          <SectionHead eyebrow="How we deliver" title={`How your ${service.name.toLowerCase()} project runs.`} />
+          <Timeline steps={deliverySteps} />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container faq-wrap">
+          <SectionHead eyebrow="FAQ" title="Common questions." />
+          <Faq items={detailFaqs} />
+        </div>
+      </section>
 
       {related.length > 0 && (
         <section className="section">

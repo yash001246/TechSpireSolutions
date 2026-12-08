@@ -2,6 +2,11 @@ import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import company, { comparison } from '../data/company.js';
+import SectionHead from '../components/SectionHead.jsx';
+import Icon from '../components/Icon.jsx';
+import TechMarquee from '../components/TechMarquee.jsx';
+import Faq from '../components/Faq.jsx';
+import { guarantees, whyFaqs } from '../data/extras.js';
 
 // Edit any text below freely. Numbers on top come from src/data/company.js.
 const reasons = [
@@ -151,6 +156,34 @@ export default function WhyChooseUs() {
             <Link to="/services" className="btn btn-light">Explore our services</Link>
             <Link to="/portfolio" className="btn btn-ghost">See our work</Link>
           </div>
+        </div>
+      </section>
+
+      {/* Guarantees */}
+      <section className="section white">
+        <div className="container">
+          <SectionHead eyebrow="Our guarantees" title="Commitments you can count on." text="Four simple promises that apply to every project we take on." />
+          <div className="nx-grid four">
+            {guarantees.map((g) => (
+              <article key={g.title} className="nx-card">
+                <span className="nx-icon"><Icon name={g.icon} /></span>
+                <h3>{g.title}</h3>
+                <p className="muted">{g.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section tmq-section">
+        <TechMarquee />
+      </section>
+
+      {/* FAQ */}
+      <section className="section">
+        <div className="container faq-wrap">
+          <SectionHead eyebrow="FAQ" title="Still deciding? Start here." />
+          <Faq items={whyFaqs} />
         </div>
       </section>
 

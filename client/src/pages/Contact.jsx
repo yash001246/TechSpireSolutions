@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import PageHeader from '../components/PageHeader.jsx';
+import SectionHead from '../components/SectionHead.jsx';
+import Icon from '../components/Icon.jsx';
+import Faq from '../components/Faq.jsx';
 import company from '../data/company.js';
+import { nextSteps, contactFaqs } from '../data/extras.js';
 
 const initial = { name: '', email: '', company: '', topic: 'project', budget: '', message: '' };
 
@@ -28,6 +32,15 @@ export default function Contact() {
     }
   };
 
+  const cards = [
+    { icon: 'mail', label: 'Email', value: company.email, href: `mailto:${company.email}` },
+    { icon: 'phone', label: 'Call', value: company.phone, href: company.phoneLink },
+    { icon: 'chat', label: 'WhatsApp', value: 'Message us', href: `https://wa.me/${company.whatsapp}`, external: true },
+    { icon: 'globe', label: 'Website', value: company.website, href: company.websiteUrl, external: true },
+    { icon: 'pin', label: 'Where we work', value: company.address },
+    { icon: 'clock', label: 'Support', value: company.support }
+  ];
+
   return (
     <>
       <PageHeader
@@ -36,16 +49,59 @@ export default function Contact() {
         intro={`${company.motto} Send us a message and we will get back to you.`}
       />
 
-      <section className="section white">
-        <div className="container contact-grid">
-          <form className="form" onSubmit={submit} noValidate>
-            <div className="field">
-              <label htmlFor="name">Name</label>
-              <input id="name" name="name" value={form.name} onChange={update} required autoComplete="name" />
-            </div>
-            <div className="field">
-              <label htmlFor="email">Email</label>
-              <input id="email" name="email" type="email" value={form.email} onChange={update} required autoComplete="email" />
+      {/* Quick contact cards */}
+      <section className="section white nx-contact-top">
+        <div className="container">
+          <div className="nx-contact-cards">
+            {cards.map((c) => {
+              const inner = (
+                <>
+                  <span className="nx-icon"><Icon name={c.icon} /></span>
+                  <span className="nx-contact-text">
+                    <span className="muted">{c.label}</span>
+                    <strong>{c.value}</strong>
+                  </span>
+                </>
+              );
+              return c.href ? (
+                <a
+                  key={c.label}
+                  className="nx-contact-card"
+                  href={c.href}
+                  {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {inner}
+                </a>
+              ) : (
+                <div key={c.label} className="nx-contact-card">{inner}</div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Form */}
+      <section className="section">
+        <div className="container nx-contact-grid">
+          <div className="nx-contact-intro">
+            <SectionHead eyebrow="Send a message" title="Tell us about your project." text="Share a few details and we will reply with ideas, questions or a call invitation." />
+            <ul className="nx-checks plain">
+              <li><span className="nx-check" aria-hidden="true"><Icon name="check" /></span>Free first conversation</li>
+              <li><span className="nx-check" aria-hidden="true"><Icon name="check" /></span>Clear, written quote</li>
+              <li><span className="nx-check" aria-hidden="true"><Icon name="check" /></span>Your idea stays confidential</li>
+            </ul>
+          </div>
+
+          <form className="form nx-form" onSubmit={submit} noValidate>
+            <div className="field-row">
+              <div className="field">
+                <label htmlFor="name">Name</label>
+                <input id="name" name="name" value={form.name} onChange={update} required autoComplete="name" />
+              </div>
+              <div className="field">
+                <label htmlFor="email">Email</label>
+                <input id="email" name="email" type="email" value={form.email} onChange={update} required autoComplete="email" />
+              </div>
             </div>
             <div className="field">
               <label htmlFor="company">Company (optional)</label>
@@ -85,34 +141,31 @@ export default function Contact() {
               </p>
             )}
           </form>
+        </div>
+      </section>
 
-          <div className="channels">
-            <div className="channel">
-              <div className="muted">Email</div>
-              <h3>Write to us</h3>
-              <a href={`mailto:${company.email}`}>{company.email}</a>
-            </div>
-            <div className="channel">
-              <div className="muted">Phone</div>
-              <h3>Call us</h3>
-              <a href={company.phoneLink}>{company.phone}</a>
-            </div>
-            <div className="channel">
-              <div className="muted">Website</div>
-              <h3>Visit online</h3>
-              <a href={company.websiteUrl} target="_blank" rel="noopener noreferrer">{company.website}</a>
-            </div>
-            <div className="channel">
-              <div className="muted">Address</div>
-              <h3>Where we work</h3>
-              <p>{company.address}</p>
-            </div>
-            <div className="channel">
-              <div className="muted">Support</div>
-              <h3>Always here</h3>
-              <p>{company.support}</p>
-            </div>
+      {/* What happens next */}
+      <section className="section white">
+        <div className="container">
+          <SectionHead eyebrow="What happens next" title="Three simple steps." />
+          <div className="nx-steps three">
+            {nextSteps.map((s, i) => (
+              <div key={s.title} className="nx-step">
+                <span className="nx-step-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="nx-icon"><Icon name={s.icon} /></span>
+                <h3>{s.title}</h3>
+                <p className="muted">{s.text}</p>
+              </div>
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section">
+        <div className="container faq-wrap">
+          <SectionHead eyebrow="FAQ" title="Before you write." />
+          <Faq items={contactFaqs} />
         </div>
       </section>
     </>

@@ -3,6 +3,11 @@ import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import { serviceGroups, services, stack } from '../data/services.js';
+import SectionHead from '../components/SectionHead.jsx';
+import Icon from '../components/Icon.jsx';
+import TechMarquee from '../components/TechMarquee.jsx';
+import Faq from '../components/Faq.jsx';
+import { engagements, industries, servicesFaqs } from '../data/extras.js';
 
 export default function Services() {
   const [query, setQuery] = useState('');
@@ -115,6 +120,51 @@ export default function Services() {
             ))}
           </div>
           <p className="muted stack-note">and more, depending on what your project needs.</p>
+        </div>
+      </section>
+
+      {/* How you can work with us */}
+      <section className="section white">
+        <div className="container">
+          <SectionHead eyebrow="Ways to work with us" title="Choose the setup that fits your project." text="Start small or go big. Every option comes with clear scope, honest pricing and a team you can reach." />
+          <div className="nx-grid">
+            {engagements.map((e) => (
+              <article key={e.title} className="nx-card">
+                <span className="nx-icon"><Icon name={e.icon} /></span>
+                <h3>{e.title}</h3>
+                <p className="muted">{e.text}</p>
+                <ul className="nx-points">
+                  {e.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section className="section">
+        <div className="container">
+          <SectionHead eyebrow="Industries" title="Experience across many industries." text="Whatever your field, we bring the same clear process and the same attention to detail." />
+          <div className="nx-chips">
+            {industries.map((i) => (
+              <span key={i} className="nx-chip">{i}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section tmq-section">
+        <TechMarquee />
+      </section>
+
+      {/* FAQ */}
+      <section className="section white">
+        <div className="container faq-wrap">
+          <SectionHead eyebrow="FAQ" title="Questions about our services." />
+          <Faq items={servicesFaqs} />
         </div>
       </section>
 

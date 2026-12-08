@@ -6,6 +6,11 @@ import ProjectModal from '../components/ProjectModal.jsx';
 import company from '../data/company.js';
 import { actionLabel, categoryOf, getCategories, getThumb } from '../utils/media.js';
 import { stack } from '../data/services.js';
+import SectionHead from '../components/SectionHead.jsx';
+import Icon from '../components/Icon.jsx';
+import CountUp from '../components/CountUp.jsx';
+import Faq from '../components/Faq.jsx';
+import { approach, portfolioFaqs } from '../data/extras.js';
 
 // Shown at the bottom when a video or design category is selected (edit freely)
 const toolSets = {
@@ -31,7 +36,6 @@ const toolSets = {
 
 export default function Portfolio() {
   const { projects } = useProjects();
-  const [projectsStat, clientsStat] = [company.stats[1], company.stats[2]];
   const hasSamples = projects.some((p) => p.sample);
   const [filter, setFilter] = useState('All');
   const [selected, setSelected] = useState(null);
@@ -52,15 +56,13 @@ export default function Portfolio() {
 
       <section className="section white">
         <div className="container">
-          <div className="stats">
-            <div className="stat">
-              <div className="stat-value">{projectsStat.value}</div>
-              <div className="muted">{projectsStat.label}</div>
-            </div>
-            <div className="stat">
-              <div className="stat-value">{clientsStat.value}</div>
-              <div className="muted">{clientsStat.label}</div>
-            </div>
+          <div className="nx-stats">
+            {company.stats.map((st) => (
+              <div key={st.label} className="nx-stat">
+                <strong><CountUp value={st.value} /></strong>
+                <span>{st.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -180,6 +182,31 @@ export default function Portfolio() {
       )}
 
       {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
+
+      {/* Our approach */}
+      <section className="section white">
+        <div className="container">
+          <SectionHead eyebrow="Our approach" title="How every project comes to life." text="The same four steps, whether it is a website, a video or a brand." />
+          <div className="nx-steps">
+            {approach.map((a, i) => (
+              <div key={a.title} className="nx-step">
+                <span className="nx-step-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="nx-icon"><Icon name={a.icon} /></span>
+                <h3>{a.title}</h3>
+                <p className="muted">{a.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section">
+        <div className="container faq-wrap">
+          <SectionHead eyebrow="FAQ" title="About our work." />
+          <Faq items={portfolioFaqs} />
+        </div>
+      </section>
 
       <CallToAction title="Have a project in mind?" button="Tell us about it" />
     </>

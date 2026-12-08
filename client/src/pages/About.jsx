@@ -5,6 +5,11 @@ import CallToAction from '../components/CallToAction.jsx';
 import company, { reasons, comparison } from '../data/company.js';
 import founder from '../data/founder.js';
 import team from '../data/team.js';
+import SectionHead from '../components/SectionHead.jsx';
+import Icon from '../components/Icon.jsx';
+import CountUp from '../components/CountUp.jsx';
+import TechMarquee from '../components/TechMarquee.jsx';
+import { values, aboutFacts } from '../data/extras.js';
 
 const initials = company.founder
   .split(' ')
@@ -169,6 +174,40 @@ export default function About() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Numbers */}
+      <section className="section dark nx-dark">
+        <div className="container">
+          <div className="nx-stats light">
+            {aboutFacts.map((f) => (
+              <div key={f.label} className="nx-stat">
+                <strong><CountUp value={f.value} /></strong>
+                <span>{f.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="section">
+        <div className="container">
+          <SectionHead eyebrow="What we believe" title="The values behind our work." text="These four ideas guide how we plan, build and support every project." />
+          <div className="nx-grid four">
+            {values.map((v) => (
+              <article key={v.title} className="nx-card">
+                <span className="nx-icon"><Icon name={v.icon} /></span>
+                <h3>{v.title}</h3>
+                <p className="muted">{v.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section tmq-section">
+        <TechMarquee />
       </section>
 
       <section className="section white">

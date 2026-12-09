@@ -2363,3 +2363,29 @@ html body .fx-on.fx-on {
   .hs-text, .hs-list, .hs-go { transition-duration: 0.35s; }
 }
 @media (prefers-reduced-motion: reduce) { .hs-panel, .hs-text, .hs-list, .hs-go { transition: none; } }
+
+/* ============================================================
+   Staging the focus: on Home and Portfolio the project you point at
+   steps forward, and the others fall back (dimmed, softened, smaller)
+   ============================================================ */
+.case-grid { position: relative; }
+.case-card { position: relative; transition: transform 0.18s ease-out, box-shadow 0.4s ease, filter 0.5s ease, scale 0.5s cubic-bezier(0.3, 1, 0.4, 1), opacity 0.8s ease; }
+/* veil that fades the cards that are not in focus */
+.case-card:not(.fx-on)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4;
+  background: color-mix(in srgb, var(--bg) 62%, transparent); opacity: 0; transition: opacity 0.5s ease;
+}
+@media (hover: hover) {
+  .case-grid:has(.case-card:hover) .case-card:not(:hover),
+  .case-grid:has(.case-card:focus-within) .case-card:not(:focus-within) { filter: grayscale(0.85) blur(1.5px) saturate(0.7); scale: 0.95; }
+  .case-grid:has(.case-card:hover) .case-card:not(:hover)::after,
+  .case-grid:has(.case-card:focus-within) .case-card:not(:focus-within)::after { opacity: 1; }
+  .case-grid:has(.case-card:hover) .case-card:hover,
+  .case-grid:has(.case-card:focus-within) .case-card:focus-within { z-index: 6; }
+}
+/* the card in focus gets a soft spot of light behind it */
+.case-card:hover { box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--blue) 65%, transparent), 0 0 0 1px color-mix(in srgb, var(--blue) 35%, transparent); }
+[data-theme='dark'] .case-card:not(.fx-on)::after { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .case-grid:has(.case-card:hover) .case-card:not(:hover) { filter: none; scale: 1; }
+}

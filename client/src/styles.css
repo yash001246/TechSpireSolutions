@@ -2145,3 +2145,221 @@ a.nx-contact-card:hover { border-color: var(--blue); box-shadow: 0 18px 36px -24
   .tmq-track, .nf-num, .nf-orbit, .faq-item[open] > p { animation: none; }
   .tl-item, .tl-card { transition: none; transform: none; opacity: 1; }
 }
+
+/* ============================================================
+   Site-wide font: one clean sans family for headings and text.
+   "WF Visual Sans" is listed first, but it is a Webflow-only font, so
+   visitors get Hanken Grotesk (free, Google Fonts) instead.
+   To change the font later, edit only these two lines.
+   ============================================================ */
+:root {
+  --display: 'WF Visual Sans', 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --body: 'WF Visual Sans', 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+body, button, input, select, textarea { font-family: var(--body); }
+
+/* ============================================================
+   Letter-assembly loading screen
+   ============================================================ */
+body.is-loading { overflow: hidden; }
+.preloader {
+  position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; overflow: hidden;
+  background: #0c1230; color: #fff;
+  transition: transform 0.95s cubic-bezier(0.76, 0, 0.18, 1);
+}
+.preloader.out { transform: translateY(-100%); }
+.pl-glow {
+  position: absolute; width: min(70vw, 620px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(61, 75, 255, 0.5), transparent 65%); filter: blur(40px);
+  animation: pl-pulse 3s ease-in-out infinite;
+}
+.pl-center { position: relative; text-align: center; padding-inline: 20px; }
+.pl-word {
+  display: flex; justify-content: center; font-family: var(--display, 'Hanken Grotesk', system-ui, sans-serif);
+  font-weight: 800; font-size: clamp(48px, 13vw, 150px); line-height: 1; letter-spacing: -0.04em;
+}
+.pl-letter {
+  display: inline-block; will-change: transform, opacity, filter;
+  animation: pl-assemble 1.25s cubic-bezier(0.2, 0.9, 0.25, 1) var(--d, 0ms) both;
+}
+.pl-letter.spire { color: #8c96ff; }
+.pl-sub {
+  margin-top: 14px; font-size: clamp(12px, 2vw, 18px); font-weight: 700; letter-spacing: 0.6em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7);
+  padding-left: 0.6em; animation: pl-rise 0.8s ease 1.5s both;
+}
+.pl-foot {
+  position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px;
+  padding: 28px max(20px, env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.pl-count { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 18px; min-width: 3ch; }
+.pl-bar { height: 2px; background: rgba(255, 255, 255, 0.18); overflow: hidden; border-radius: 2px; }
+.pl-bar i { display: block; height: 100%; background: linear-gradient(90deg, #3d4bff, #ff6a4d); transform-origin: left; transition: transform 0.12s linear; }
+.pl-tag { color: rgba(255, 255, 255, 0.6); }
+
+@keyframes pl-assemble {
+  0% { opacity: 0; filter: blur(14px); transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.3); }
+  55% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes pl-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes pl-pulse { 0%, 100% { opacity: 0.6; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }
+
+@media (max-width: 560px) {
+  .pl-tag { display: none; }
+  .pl-foot { grid-template-columns: auto minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-letter { animation: pl-fade 0.4s ease both; }
+  .pl-glow { animation: none; }
+  .preloader { transition-duration: 0.2s; }
+  @keyframes pl-fade { from { opacity: 0; } }
+}
+
+/* ============================================================
+   Glow navbar: floating glass pill, a glowing "tubelight" that slides
+   to the hovered or active link, and a light that travels around the border
+   ============================================================ */
+@property --nb-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.navbar, [data-theme='dark'] .navbar, .navbar.scrolled, [data-theme='dark'] .navbar.scrolled {
+  background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; box-shadow: none;
+  padding: 12px max(14px, env(safe-area-inset-left)) 6px;
+}
+.nav-curtain { display: none; }
+.nav-progress { position: fixed; left: 0; right: 0; top: 0; bottom: auto; height: 3px; }
+
+html body .navbar .navbar-inner {
+  position: relative; max-width: 1180px; margin-inline: auto; padding: 8px 10px 8px 18px; border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent), 0 14px 40px -18px color-mix(in srgb, var(--blue) 55%, transparent), 0 0 34px -10px color-mix(in srgb, var(--blue) 35%, transparent);
+  transition: box-shadow 0.4s ease, background-color 0.4s ease;
+}
+[data-theme='dark'] html body .navbar .navbar-inner, html body [data-theme='dark'] .navbar-inner { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.navbar.scrolled .navbar-inner { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent), 0 18px 46px -16px color-mix(in srgb, var(--blue) 65%, transparent), 0 0 40px -8px color-mix(in srgb, var(--blue) 45%, transparent); }
+
+/* light that travels around the border */
+.navbar-inner::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--nb-ang), transparent 0 58%, color-mix(in srgb, var(--blue) 95%, #fff) 74%, var(--coral) 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude;
+  animation: nb-spin 7s linear infinite;
+}
+
+/* links sit on top of the sliding glow */
+.nav a::after { display: none !important; }
+@media (min-width: 1101px) { .nav { position: relative; gap: 2px; } }
+.nav a { position: relative; z-index: 1; background: transparent; }
+.nav a:hover, .nav a.active { background: transparent; }
+.nav a:hover { color: var(--ink); }
+.nav a.active, [data-theme='dark'] .nav a.active { color: var(--blue); }
+[data-theme='dark'] .nav a.active { color: #fff; }
+.nav a.nav-cta { z-index: 1; }
+
+.nav-glow {
+  position: absolute; left: 0; top: 0; bottom: 0; z-index: 0; pointer-events: none; border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 18%, transparent), color-mix(in srgb, var(--blue) 4%, transparent));
+  transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.5s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.3s ease;
+}
+/* the lamp on top of the active link */
+.nav-glow::before {
+  content: ''; position: absolute; left: 50%; top: -9px; width: 34px; height: 4px; margin-left: -17px; border-radius: 0 0 6px 6px;
+  background: var(--blue); box-shadow: 0 0 12px 2px var(--blue), 0 0 26px 6px color-mix(in srgb, var(--blue) 60%, transparent);
+}
+/* and its soft glow underneath */
+.nav-glow::after {
+  content: ''; position: absolute; left: 50%; top: -6px; width: 70px; height: 38px; margin-left: -35px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--blue) 55%, transparent), transparent 70%); filter: blur(8px);
+}
+
+@keyframes nb-spin { to { --nb-ang: 360deg; } }
+
+@media (max-width: 1100px) {
+  .nav-glow { display: none; }
+  html body .navbar .navbar-inner { border-radius: 30px; padding: 8px 10px 8px 14px; }
+  .navbar-inner::before { border-radius: 30px; }
+  .nav { left: 0; right: 0; top: calc(100% + 10px); }
+  .nav a.active { background: color-mix(in srgb, var(--blue) 12%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar-inner::before { animation: none; background: linear-gradient(90deg, var(--blue), var(--coral)); opacity: 0.5; }
+  .nav-glow { transition: opacity 0.2s ease; }
+}
+
+/* ============================================================
+   3D card zoom: cards lift toward you, zoom in, tilt with the mouse,
+   and their content floats forward in 3D. A light sheen follows the cursor.
+   ============================================================ */
+html body .fx-on.fx-on {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(40px) scale(1.045);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s ease-out, box-shadow 0.35s ease, opacity 0.8s ease;
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--blue) 14%, transparent),
+    0 30px 60px -24px rgba(12, 18, 48, 0.55),
+    0 12px 26px -12px color-mix(in srgb, var(--blue) 40%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--blue) 28%, transparent);
+  outline-offset: -1px;
+  z-index: 3;
+}
+/* content pops forward in 3D */
+.fx-on > h2, .fx-on > h3, .fx-on > h4, .fx-on > .icon, .fx-on > svg,
+.fx-on > .nx-ico, .fx-on > .num, .fx-on > strong, .fx-on > .btn { transform: translateZ(34px); transition: transform 0.25s ease-out; }
+.fx-on > p, .fx-on > span, .fx-on > ul { transform: translateZ(18px); transition: transform 0.25s ease-out; }
+/* moving sheen */
+.fx-on::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.28), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.fx-on { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  html body .fx-on.fx-on { transform: none; }
+  .fx-on > * { transform: none !important; }
+}
+
+/* ============================================================
+   Hero split section: two panels, the hovered one expands
+   ============================================================ */
+.hero-split { position: relative; z-index: 1; display: flex; gap: 14px; margin-top: clamp(32px, 5vw, 56px); min-height: 280px; }
+.hs-panel {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+  padding: clamp(20px, 3vw, 34px); border-radius: 26px; text-decoration: none; color: var(--ink);
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--white) 70%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: flex-grow 0.6s cubic-bezier(0.3, 1, 0.4, 1), box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
+}
+.hs-panel.on { flex-grow: 2.1; border-color: color-mix(in srgb, var(--blue) 40%, var(--line)); box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--blue) 70%, transparent); }
+.hs-build.on { background: linear-gradient(150deg, color-mix(in srgb, var(--blue) 16%, var(--white)), var(--white) 70%); }
+.hs-grow.on { background: linear-gradient(210deg, color-mix(in srgb, var(--coral) 16%, var(--white)), var(--white) 70%); }
+.hs-grow.on { border-color: color-mix(in srgb, var(--coral) 45%, var(--line)); box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--coral) 70%, transparent); }
+.hs-tag { position: absolute; top: clamp(18px, 2.4vw, 28px); left: clamp(20px, 3vw, 34px); font: 700 13px var(--body); letter-spacing: 0.14em; color: var(--muted); }
+.hs-title { margin: 0; font-family: var(--display); font-size: clamp(34px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em; transition: transform 0.5s ease, color 0.4s ease; }
+.hs-build.on .hs-title { color: var(--blue); }
+.hs-grow.on .hs-title { color: var(--coral); }
+.hs-text, .hs-list, .hs-go { max-height: 0; opacity: 0; transform: translateY(12px); overflow: hidden; margin: 0; transition: max-height 0.6s ease, opacity 0.45s ease 0.1s, transform 0.5s ease 0.1s; }
+.hs-panel.on .hs-text { max-height: 120px; opacity: 1; transform: none; color: var(--muted); max-width: 46ch; }
+.hs-panel.on .hs-list { max-height: 240px; opacity: 1; transform: none; }
+.hs-panel.on .hs-go { max-height: 40px; opacity: 1; transform: none; font-weight: 700; }
+.hs-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hs-list li { padding: 7px 13px; border-radius: 999px; font-size: 14px; font-weight: 600; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.hs-go span { display: inline-block; transition: transform 0.3s ease; }
+.hs-panel:hover .hs-go span { transform: translateX(5px); }
+/* glowing seam on the edge between the halves */
+.hs-build::after { content: ''; position: absolute; top: 14%; bottom: 14%; right: 0; width: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--blue), var(--coral), transparent); box-shadow: 0 0 14px 2px color-mix(in srgb, var(--blue) 45%, transparent); opacity: 0.7; }
+[data-theme='dark'] .hs-panel { background: color-mix(in srgb, var(--white) 8%, transparent); }
+[data-theme='dark'] .hs-build.on { background: linear-gradient(150deg, color-mix(in srgb, var(--blue) 30%, #0c1230), #0c1230 75%); }
+[data-theme='dark'] .hs-grow.on { background: linear-gradient(210deg, color-mix(in srgb, var(--coral) 28%, #0c1230), #0c1230 75%); }
+[data-theme='dark'] .hs-list li { background: rgba(255, 255, 255, 0.1); }
+
+@media (max-width: 760px) {
+  .hero-split { flex-direction: column; min-height: 0; }
+  .hs-panel { flex: none; min-height: 110px; justify-content: flex-end; padding-top: 44px; }
+  .hs-panel.on { flex-grow: 0; }
+  .hs-build::after { display: none; }
+  .hs-text, .hs-list, .hs-go { transition-duration: 0.35s; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-panel, .hs-text, .hs-list, .hs-go { transition: none; } }

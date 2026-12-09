@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import ThemeSwitcher from './ThemeSwitcher.jsx';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
@@ -20,6 +20,33 @@ export default function Navbar() {
   const [showTop, setShowTop] = useState(false);
   const [progress, setProgress] = useState(0);
   const { pathname } = useLocation();
+  const navRef = useRef(null);
+  const [glow, setGlow] = useState({ x: 0, w: 0, on: false });
+
+  // The glowing "tubelight" slides to the hovered link, and rests on the active page
+  const moveTo = useCallback((el) => {
+    const nav = navRef.current;
+    if (!nav || !el) return;
+    const n = nav.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    setGlow({ x: r.left - n.left, w: r.width, on: true });
+  }, []);
+  const toActive = useCallback(() => {
+    const a = navRef.current && navRef.current.querySelector('a.active');
+    if (a && navRef.current.offsetParent !== null && window.innerWidth > 1100) moveTo(a);
+    else setGlow((g) => ({ ...g, on: false }));
+  }, [moveTo]);
+
+  useEffect(() => {
+    const t = setTimeout(toActive, 80);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(toActive);
+    window.addEventListener('resize', toActive);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('resize', toActive);
+    };
+  }, [pathname, toActive]);
+
 
   // Scroll state: shadow, progress bar, hide on scroll down / show on scroll up, back-to-top button
   useEffect(() => {
@@ -73,7 +100,18 @@ export default function Navbar() {
           <span className="mask"><span className="mask-in" translate="no">TechSpire</span></span>
         </Link>
 
-        <nav id="site-nav" className={open ? 'nav open' : 'nav'} aria-label="Main">
+        <nav
+          id="site-nav"
+          ref={navRef}
+          className={open ? 'nav open' : 'nav'}
+          aria-label="Main"
+          onMouseLeave={toActive}
+        >
+          <span
+            className="nav-glow"
+            aria-hidden="true"
+            style={{ transform: `translateX(${glow.x}px)`, width: glow.w, opacity: glow.on ? 1 : 0 }}
+          />
           {links.map((l, i) => (
             <NavLink
               key={`${l.to}-${pathname}`}
@@ -82,6 +120,8 @@ export default function Navbar() {
               style={{ '--i': i + 1 }}
               className={({ isActive }) => (isActive ? 'active' : '')}
               onClick={() => setOpen(false)}
+              onMouseEnter={(e) => moveTo(e.currentTarget)}
+              onFocus={(e) => moveTo(e.currentTarget)}
             >
               <span className="mask"><span className="mask-in">{l.label}</span></span>
             </NavLink>

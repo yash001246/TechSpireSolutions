@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Stars from '../components/Stars.jsx';
 import CountUp from '../components/CountUp.jsx';
@@ -10,6 +11,20 @@ import company, { reasons } from '../data/company.js';
 import { getThumb } from '../utils/media.js';
 
 const heroWords = ['We', 'build', 'tech', 'that', 'climbs.'];
+
+// Split panel under the hero: hover (or tap) a side to expand it. Edit the text freely.
+const heroSplit = [
+  {
+    key: 'build', tag: '01', title: 'Build', to: '/services',
+    text: 'Websites, web apps, e-commerce and cloud, engineered to be fast, secure and easy to grow.',
+    items: ['Web design & UI/UX', 'Full-stack MERN apps', 'E-commerce & booking', 'Cloud & hosting']
+  },
+  {
+    key: 'grow', tag: '02', title: 'Grow', to: '/services',
+    text: 'Brand, content and marketing that bring the right people to what you have built.',
+    items: ['SEO & digital marketing', 'Graphic design & branding', 'Video & motion', 'Social media']
+  }
+];
 
 const heroChecks = ['On-time delivery', '24/7 support', 'Clear, written scope'];
 
@@ -61,6 +76,8 @@ const faqs = [
 export default function Home() {
   const { projects } = useProjects();
   const feedback = useFeedback();
+
+  const [side, setSide] = useState('build');
 
   return (
     <>
@@ -114,6 +131,30 @@ export default function Home() {
               <span className="live-dot" aria-hidden="true" />
               <span>24/7 support</span>
             </div>
+          </div>
+        </div>
+
+        {/* Split section */}
+        <div className="container">
+          <div className="hero-split" data-side={side}>
+            {heroSplit.map((p) => (
+              <Link
+                key={p.key}
+                to={p.to}
+                className={side === p.key ? `hs-panel hs-${p.key} on` : `hs-panel hs-${p.key}`}
+                onMouseEnter={() => setSide(p.key)}
+                onFocus={() => setSide(p.key)}
+                onClick={(e) => { if (side !== p.key) { e.preventDefault(); setSide(p.key); } }}
+              >
+                <span className="hs-tag">{p.tag}</span>
+                <h2 className="hs-title">{p.title}</h2>
+                <p className="hs-text">{p.text}</p>
+                <ul className="hs-list">
+                  {p.items.map((it) => <li key={it}>{it}</li>)}
+                </ul>
+                <span className="hs-go">Explore <span aria-hidden="true">→</span></span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

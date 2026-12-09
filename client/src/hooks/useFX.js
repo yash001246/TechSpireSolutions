@@ -53,7 +53,7 @@ export default function useFX() {
         const r = card.getBoundingClientRect();
         const px = (x - r.left) / r.width;
         const py = (y - r.top) / r.height;
-        const max = Math.min(7, 2200 / Math.max(r.width, 1)); // big cards tilt less
+        const max = Math.min(10, 3000 / Math.max(r.width, 1)); // big cards tilt less
         card.classList.add('fx-on');
         card.style.setProperty('--rx', `${((0.5 - py) * max * 2).toFixed(2)}deg`);
         card.style.setProperty('--ry', `${((px - 0.5) * max * 2).toFixed(2)}deg`);

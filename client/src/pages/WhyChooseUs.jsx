@@ -6,7 +6,8 @@ import SectionHead from '../components/SectionHead.jsx';
 import Icon from '../components/Icon.jsx';
 import TechMarquee from '../components/TechMarquee.jsx';
 import Faq from '../components/Faq.jsx';
-import { guarantees, whyFaqs } from '../data/extras.js';
+import Timeline from '../components/Timeline.jsx';
+import { guarantees, whyFaqs, processSteps, needFromYou, principles } from '../data/extras.js';
 
 // Edit any text below freely. Numbers on top come from src/data/company.js.
 const reasons = [
@@ -36,12 +37,38 @@ const reasons = [
   }
 ];
 
-const steps = [
-  { title: 'Listen', text: 'We learn about your business, your customers and what success looks like for you.' },
-  { title: 'Plan', text: 'We agree on scope, timeline and budget in writing before any work begins.' },
-  { title: 'Build', text: 'We design and develop in short cycles and show progress along the way.' },
-  { title: 'Launch and grow', text: 'We deploy, test, support and keep improving as your business grows.' }
+const processFaqs = [
+  {
+    q: 'What services does TechSpire Solutions offer?',
+    a: 'We provide end-to-end IT services including software development, web and mobile app development, cloud solutions and digital transformation services tailored to business needs.'
+  },
+  {
+    q: 'How do you ensure project quality?',
+    a: 'We follow agile methodology, conduct regular testing and maintain continuous client communication to ensure high-quality and timely delivery.'
+  },
+  {
+    q: 'What is your project timeline?',
+    a: 'Timelines depend on project complexity, but we ensure clear milestones and timely delivery with regular progress updates.'
+  },
+  {
+    q: 'What technologies do you work with?',
+    a: 'We work with modern technologies like React, Node.js, Python, Java, cloud platforms (AWS/Azure) and more.'
+  },
+  {
+    q: 'How do you handle client requirements?',
+    a: 'We start with requirement analysis to understand your goals, audience and business needs, then agree on a roadmap with timelines and milestones before development begins.'
+  },
+  {
+    q: 'What about pricing?',
+    a: 'Our pricing is flexible and depends on project scope, features and duration. We offer cost-effective solutions without compromising quality.'
+  },
+  {
+    q: 'Do you provide support after delivery?',
+    a: 'Yes, we offer post-deployment support, maintenance and updates to ensure smooth performance.'
+  }
 ];
+
+const allFaqs = [...whyFaqs, ...processFaqs];
 
 const promises = [
   'Clear, written scope and pricing before we start',
@@ -123,20 +150,25 @@ export default function WhyChooseUs() {
         </div>
       </section>
 
-      {/* How we work */}
-      <section className="section">
+      {/* Process: six steps */}
+      <section className="section" id="process">
         <div className="container">
-          <div className="section-head">
-            <h2>How we work with you</h2>
-            <Link to="/process" className="link-arrow">See our full process</Link>
-          </div>
-          <div className="grid-4 why-steps">
-            {steps.map((s, i) => (
-              <div key={s.title} className="line-card">
-                <span className="why-num">Step {i + 1}</span>
-                <h3>{s.title}</h3>
-                <p className="muted">{s.text}</p>
-              </div>
+          <SectionHead eyebrow="Our process" title="From first call to launch, in six steps." text="Scroll down to follow a project from the first conversation to long-term support. Timings are typical and depend on your scope." />
+          <Timeline steps={processSteps} />
+        </div>
+      </section>
+
+      {/* Working together */}
+      <section className="section white">
+        <div className="container">
+          <SectionHead eyebrow="Working together" title="What you can expect along the way." />
+          <div className="nx-grid four">
+            {principles.map((p) => (
+              <article key={p.title} className="nx-card">
+                <span className="nx-icon"><Icon name={p.icon} /></span>
+                <h3>{p.title}</h3>
+                <p className="muted">{p.text}</p>
+              </article>
             ))}
           </div>
         </div>
@@ -175,6 +207,21 @@ export default function WhyChooseUs() {
         </div>
       </section>
 
+      {/* What we need */}
+      <section className="section dark nx-dark">
+        <div className="container nx-split">
+          <SectionHead light eyebrow="To get started" title="What we need from you." text="A little preparation helps us start faster and build exactly what you have in mind." />
+          <ul className="nx-checks">
+            {needFromYou.map((n) => (
+              <li key={n}>
+                <span className="nx-check" aria-hidden="true"><Icon name="check" /></span>
+                {n}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="section tmq-section">
         <TechMarquee />
       </section>
@@ -182,8 +229,8 @@ export default function WhyChooseUs() {
       {/* FAQ */}
       <section className="section">
         <div className="container faq-wrap">
-          <SectionHead eyebrow="FAQ" title="Still deciding? Start here." />
-          <Faq items={whyFaqs} />
+          <SectionHead eyebrow="FAQ" title="Questions about working with us?" />
+          <Faq items={allFaqs} />
         </div>
       </section>
 

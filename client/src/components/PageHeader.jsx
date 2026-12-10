@@ -1,12 +1,15 @@
-import { Link } from 'react-router-dom';
-import TechVisual from './TechVisual.jsx';
+import { Link, useLocation } from 'react-router-dom';
+import Scene3D from './Scene3D.jsx';
 
-// Shared hero for every inner page: breadcrumb, eyebrow pill, big title, intro and an animated tech graphic.
+// Shared hero for every inner page: breadcrumb, eyebrow pill, big title, intro with a moving 3D scene and a giant outlined word behind the heading.
 export default function PageHeader({ eyebrow, title, intro }) {
+  const { pathname } = useLocation();
   const words = typeof title === 'string' ? title.split(' ') : null;
 
   return (
-    <section className="page-header has-visual">
+    <section className="page-header has-visual" data-word={typeof eyebrow === 'string' ? eyebrow : undefined}
+      style={typeof eyebrow === 'string' ? { '--wl': eyebrow.length } : undefined}
+    >
       <span className="ph-grid" aria-hidden="true" />
       <span className="ph-blobs" aria-hidden="true" />
       <div className="container">
@@ -32,7 +35,7 @@ export default function PageHeader({ eyebrow, title, intro }) {
         )}
         {intro && <p className="lead">{intro}</p>}
       </div>
-      <TechVisual />
+      <Scene3D page={pathname} />
     </section>
   );
 }

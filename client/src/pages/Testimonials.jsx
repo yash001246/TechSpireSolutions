@@ -1,8 +1,71 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import Stars from '../components/Stars.jsx';
 import LiveComments from '../components/LiveComments.jsx';
 import useFeedback from '../hooks/useFeedback.js';
+
+const MIN = 20;
+const MAX = 1500;
+const labels = { 5: 'Excellent', 4: 'Great', 3: 'Good', 2: 'Fair', 1: 'Poor' };
+
+// Review formatting: the first sentence becomes a bold headline, the rest is the body.
+// Long reviews are clamped to a few lines with a "Read more" toggle.
+function formatReview(quote = '') {
+  const text = quote.trim().replace(/\s+/g, ' ');
+  const m = text.match(/^(.{12,110}?[.!?])\s+(.+)$/);
+  return m ? { head: m[1], body: m[2] } : { head: '', body: text };
+}
+const initials = (name = '') => name.trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('') || '?';
+const monthYear = (d) => {
+  if (!d) return '';
+  const t = new Date(d);
+  return Number.isNaN(t.getTime()) ? '' : t.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+};
+
+function ReviewCard({ f, i = 0, preview = false }) {
+  const [open, setOpen] = useState(false);
+  const { head, body } = formatReview(f.quote);
+  const long = (head + body).length > 210;
+  const who = [f.role, f.company].filter(Boolean).join(', ');
+  const date = monthYear(f.createdAt);
+  return (
+    <figure className={preview ? 'tm-card tm-rv is-preview' : 'tm-card tm-rv'}>
+      <div className="rv-top">
+        <span className="rv-score"><b>{f.rating ? f.rating.toFixed(1) : '0.0'}</b></span>
+        <span className="rv-meta">
+          <Stars value={f.rating || 0} />
+          <span className="rv-label">{labels[f.rating] || 'Select a rating'}</span>
+        </span>
+        {date && <time className="rv-date">{date}</time>}
+      </div>
+      <blockquote className={long && !open ? 'rv-text clamp' : 'rv-text'}>
+        {head && <strong className="rv-head">{head}</strong>}
+        {body || (!head && <span className="muted">Your feedback will appear here.</span>)}
+      </blockquote>
+      {long && (
+        <button type="button" className="rv-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? 'Show less' : 'Read more'}
+        </button>
+      )}
+      <figcaption>
+        <span className={`tm-avatar c${i % 3}`} aria-hidden="true">{initials(f.name) || '?'}</span>
+        <span className="rv-who">
+          <strong>{f.name || 'Your name'}</strong>
+          {who && <span>{who}</span>}
+        </span>
+        {!preview && <span className="rv-verified" title="Reviewed and published by TechSpire">Verified client</span>}
+      </figcaption>
+      {f.project && <span className="tm-chip">{f.project}</span>}
+    </figure>
+  );
+}
+
+const sorts = [
+  { id: 'new', label: 'Newest first', fn: (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0) },
+  { id: 'high', label: 'Highest rated', fn: (a, b) => b.rating - a.rating },
+  { id: 'low', label: 'Lowest rated', fn: (a, b) => a.rating - b.rating }
+];
 
 const initial = { name: '', role: '', company: '', project: '', rating: 0, quote: '' };
 
@@ -24,6 +87,8 @@ export default function Testimonials() {
   const [hover, setHover] = useState(0);
   const [status, setStatus] = useState({ type: 'idle', text: '' });
   const [filter, setFilter] = useState('all');
+  const [sort, setSort] = useState('new');
+  const [query, setQuery] = useState('');
 
   const count = feedback.length;
   const average = count ? feedback.reduce((sum, f) => sum + f.rating, 0) / count : 0;
@@ -35,14 +100,31 @@ export default function Testimonials() {
 
   const [featured, ...others] = feedback;
   const active = filters.find((f) => f.id === filter) || filters[0];
-  const list = others.filter(active.test);
+  const sorter = (sorts.find((x) => x.id === sort) || sorts[0]).fn;
+  const q = query.trim().toLowerCase();
+  const list = useMemo(
+    () =>
+      others
+        .filter(active.test)
+        .filter((f) => !q || [f.name, f.company, f.project, f.quote].join(' ').toLowerCase().includes(q))
+        .sort(sort === 'new' && !others.some((f) => f.createdAt) ? () => 0 : sorter),
+    [others, active, q, sort] // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const submit = async (e) => {
     e.preventDefault();
+    if (!form.name.trim()) {
+      setStatus({ type: 'error', text: 'Please tell us your name.' });
+      return;
+    }
     if (!form.rating) {
       setStatus({ type: 'error', text: 'Please choose a star rating.' });
+      return;
+    }
+    if (form.quote.trim().length < MIN) {
+      setStatus({ type: 'error', text: `Please write at least ${MIN} characters so your review is useful to others.` });
       return;
     }
     setStatus({ type: 'sending', text: '' });
@@ -107,48 +189,50 @@ export default function Testimonials() {
                 <span className="tm-avatar" aria-hidden="true">{featured.name.charAt(0)}</span>
                 <span>
                   <strong>{featured.name}</strong>
-                  <span>{who(featured)}</span>
+                  <span>{who(featured)}{monthYear(featured.createdAt) ? ` · ${monthYear(featured.createdAt)}` : ''}</span>
                 </span>
                 {featured.project && <span className="tm-chip">{featured.project}</span>}
               </figcaption>
             </figure>
           )}
 
-          {/* Filters */}
+          {/* Filters, search and sort */}
           {others.length > 0 && (
-            <div className="filters tm-filters" role="group" aria-label="Filter reviews">
-              {filters.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  className={filter === f.id ? 'chip active' : 'chip'}
-                  aria-pressed={filter === f.id}
-                  onClick={() => setFilter(f.id)}
-                >
-                  {f.label} <span className="chip-count">{others.filter(f.test).length}</span>
-                </button>
-              ))}
+            <div className="tm-toolbar">
+              <div className="filters tm-filters" role="group" aria-label="Filter reviews">
+                {filters.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    className={filter === f.id ? 'chip active' : 'chip'}
+                    aria-pressed={filter === f.id}
+                    onClick={() => setFilter(f.id)}
+                  >
+                    {f.label} <span className="chip-count">{others.filter(f.test).length}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="tm-tools">
+                <label className="tm-search">
+                  <span className="sr-only">Search reviews</span>
+                  <input type="search" placeholder="Search reviews" value={query} onChange={(e) => setQuery(e.target.value)} />
+                </label>
+                <label className="tm-sort">
+                  <span className="sr-only">Sort reviews</span>
+                  <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                    {sorts.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
+                  </select>
+                </label>
+              </div>
             </div>
           )}
 
           <div className="tm-grid">
             {list.map((f, i) => (
-              <figure key={`${filter}-${f.name}-${f.company}-${i}`} className="tm-card">
-                <span className="tm-mark small" aria-hidden="true">&ldquo;</span>
-                <Stars value={f.rating} />
-                <blockquote>{f.quote}</blockquote>
-                <figcaption>
-                  <span className={`tm-avatar c${i % 3}`} aria-hidden="true">{f.name.charAt(0)}</span>
-                  <span>
-                    <strong>{f.name}</strong>
-                    <span>{who(f)}</span>
-                  </span>
-                </figcaption>
-                {f.project && <span className="tm-chip">{f.project}</span>}
-              </figure>
+              <ReviewCard key={`${filter}-${sort}-${f._id || f.name}-${i}`} f={f} i={i} />
             ))}
           </div>
-          {others.length > 0 && list.length === 0 && <p className="muted">No reviews match this filter yet.</p>}
+          {others.length > 0 && list.length === 0 && <p className="muted">No reviews match your filters yet.</p>}
           {count === 0 && <p className="muted">Client reviews will appear here soon.</p>}
         </div>
       </section>
@@ -225,7 +309,17 @@ export default function Testimonials() {
 
             <div className="field">
               <label htmlFor="fb-quote">Your feedback</label>
-              <textarea id="fb-quote" name="quote" rows="5" value={form.quote} onChange={update} required />
+              <textarea id="fb-quote" name="quote" rows="5" maxLength={MAX} value={form.quote} onChange={update} required
+                placeholder="Start with one sentence that sums it up, for example: Great team, delivered on time. Then add the details." />
+              <div className={form.quote.trim().length >= MIN ? 'rv-count ok' : 'rv-count'}>
+                <span>{form.quote.trim().length < MIN ? `${MIN - form.quote.trim().length} more characters needed` : 'Looks good'}</span>
+                <span>{form.quote.length}/{MAX}</span>
+              </div>
+            </div>
+
+            <div className="rv-preview">
+              <div className="rv-preview-label">Live preview: this is how your review will look</div>
+              <ReviewCard f={form} preview />
             </div>
 
             <button className="btn btn-dark" type="submit" disabled={status.type === 'sending'}>
@@ -237,6 +331,17 @@ export default function Testimonials() {
               </p>
             )}
           </form>
+        </div>
+      </section>
+
+      <section className="section dark tm-cta">
+        <div className="container tm-cta-in">
+          <div>
+            <div className="eyebrow">Your turn</div>
+            <h2>Want to be our next success story?</h2>
+            <p className="lead">Tell us about your idea. We reply the same working day.</p>
+          </div>
+          <Link to="/contact" className="btn btn-light">Start a project <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </>

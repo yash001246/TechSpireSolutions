@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Stars from '../components/Stars.jsx';
 import CountUp from '../components/CountUp.jsx';
@@ -9,22 +9,9 @@ import useFeedback from '../hooks/useFeedback.js';
 import useProjects from '../hooks/useProjects.js';
 import company, { reasons } from '../data/company.js';
 import { getThumb } from '../utils/media.js';
+import { processSteps, guarantees } from '../data/extras.js';
 
 const heroWords = ['We', 'build', 'tech', 'that', 'climbs.'];
-
-// Split panel under the hero: hover (or tap) a side to expand it. Edit the text freely.
-const heroSplit = [
-  {
-    key: 'build', tag: '01', title: 'Build', to: '/services',
-    text: 'Websites, web apps, e-commerce and cloud, engineered to be fast, secure and easy to grow.',
-    items: ['Web design & UI/UX', 'Full-stack MERN apps', 'E-commerce & booking', 'Cloud & hosting']
-  },
-  {
-    key: 'grow', tag: '02', title: 'Grow', to: '/services',
-    text: 'Brand, content and marketing that bring the right people to what you have built.',
-    items: ['SEO & digital marketing', 'Graphic design & branding', 'Video & motion', 'Social media']
-  }
-];
 
 const heroChecks = ['On-time delivery', '24/7 support', 'Clear, written scope'];
 
@@ -38,12 +25,58 @@ const coreServices = [
   { icon: 'support', title: 'Maintenance & Support', text: 'Hosting, updates and ongoing improvements after launch.' }
 ];
 
-const steps = [
-  { icon: 'chat', title: 'Discover', text: 'We listen, learn your goals and agree on scope, timeline and budget in writing.' },
-  { icon: 'design', title: 'Design', text: 'Wireframes and visual design you can review and change before any code is written.' },
-  { icon: 'code', title: 'Build', text: 'We develop in short cycles and show real progress at every step.' },
-  { icon: 'rocket', title: 'Launch & grow', text: 'We deploy, test, support and keep improving as your business grows.' }
-];
+// Icons for the six process steps shown on the home page
+const stepIcons = ['chat', 'target', 'design', 'check', 'rocket', 'support'];
+
+// Interactive process stepper: pick a step (or let it play) to see what happens, how long it takes and what you get
+function ProcessStepper() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const t = setInterval(() => setI((v) => (v + 1) % processSteps.length), 5000);
+    return () => clearInterval(t);
+  }, [paused]);
+
+  const s = processSteps[i];
+  return (
+    <div className="ps" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="ps-rail" role="tablist" aria-label="Project steps">
+        <span className="ps-line" aria-hidden="true"><i style={{ '--p': i / (processSteps.length - 1) }} /></span>
+        {processSteps.map((p, n) => (
+          <button
+            key={p.title}
+            type="button"
+            role="tab"
+            aria-selected={n === i}
+            className={n === i ? 'ps-tab on' : n < i ? 'ps-tab done' : 'ps-tab'}
+            onClick={() => { setI(n); setPaused(true); }}
+          >
+            <span className="ps-dot">{n < i ? '✓' : n + 1}</span>
+            <span className="ps-name">{p.title}</span>
+          </button>
+        ))}
+      </div>
+      <div className="ps-panel" key={i} role="tabpanel">
+        <span className="icon-tile big"><Icon name={stepIcons[i]} /></span>
+        <div className="ps-body">
+          <span className="ps-count">Step {i + 1} of {processSteps.length}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <div className="ps-meta">
+            <span className="tl-chip">{s.time}</span>
+            <span className="tl-chip alt">You get: {s.output}</span>
+          </div>
+        </div>
+        <div className="ps-nav">
+          <button type="button" aria-label="Previous step" onClick={() => { setI((i + processSteps.length - 1) % processSteps.length); setPaused(true); }}>←</button>
+          <button type="button" aria-label="Next step" onClick={() => { setI((i + 1) % processSteps.length); setPaused(true); }}>→</button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // Edit these questions and answers freely
 const faqs = [
@@ -76,8 +109,6 @@ const faqs = [
 export default function Home() {
   const { projects } = useProjects();
   const feedback = useFeedback();
-
-  const [side, setSide] = useState('build');
 
   return (
     <>
@@ -131,30 +162,6 @@ export default function Home() {
               <span className="live-dot" aria-hidden="true" />
               <span>24/7 support</span>
             </div>
-          </div>
-        </div>
-
-        {/* Split section */}
-        <div className="container">
-          <div className="hero-split" data-side={side}>
-            {heroSplit.map((p) => (
-              <Link
-                key={p.key}
-                to={p.to}
-                className={side === p.key ? `hs-panel hs-${p.key} on` : `hs-panel hs-${p.key}`}
-                onMouseEnter={() => setSide(p.key)}
-                onFocus={() => setSide(p.key)}
-                onClick={(e) => { if (side !== p.key) { e.preventDefault(); setSide(p.key); } }}
-              >
-                <span className="hs-tag">{p.tag}</span>
-                <h2 className="hs-title">{p.title}</h2>
-                <p className="hs-text">{p.text}</p>
-                <ul className="hs-list">
-                  {p.items.map((it) => <li key={it}>{it}</li>)}
-                </ul>
-                <span className="hs-go">Explore <span aria-hidden="true">→</span></span>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
@@ -217,48 +224,46 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Why choose us */}
-      <section className="section dark why-section">
+      {/* 4. Why choose us + how we work (one section) */}
+      <section className="section white why-section merged">
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="eyebrow light">Why choose us</div>
-              <h2>Built around your goals.</h2>
+              <div className="eyebrow">Why choose us</div>
+              <h2>Built around your goals, delivered in six steps.</h2>
             </div>
-            <Link to="/why-choose-us" className="link-arrow">Read more</Link>
           </div>
+
           <div className="grid-3 home-grid">
             {reasons.map((r, i) => (
-              <div key={r.title} className="line-card light">
+              <div key={r.title} className="line-card">
                 <span className="reason-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{r.title}</h3>
                 <p>{r.text}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* How we work */}
-      <section className="section white">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">How we work</div>
-              <h2>From idea to launch in four steps.</h2>
+          <div className="merged-sub">
+            <div className="eyebrow">How we work</div>
+            <h3 className="merged-title">From first call to launch.</h3>
+          </div>
+          <ProcessStepper />
+
+          {/* <div className="hw-promises">
+            <div className="hw-promises-title">Our promises to every client</div>
+            <div className="hw-promises-grid">
+              {guarantees.map((g) => (
+                <div key={g.title} className="hw-promise">
+                  <span className="icon-tile"><Icon name={g.icon} /></span>
+                  <div>
+                    <strong>{g.title}</strong>
+                    <p>{g.text}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-            <Link to="/process" className="link-arrow">See our full process</Link>
-          </div>
-          <div className="how-grid">
-            {steps.map((s, i) => (
-              <div key={s.title} className="how-step">
-                <span className="how-num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="icon-tile"><Icon name={s.icon} /></span>
-                <h3>{s.title}</h3>
-                <p className="muted">{s.text}</p>
-              </div>
-            ))}
-          </div>
+          </div>*/}
         </div>
       </section>
 

@@ -10,23 +10,33 @@ import Preloader from './components/Preloader.jsx';
 import Home from './pages/Home.jsx';
 import Services from './pages/Services.jsx';
 import Portfolio from './pages/Portfolio.jsx';
-import Process from './pages/Process.jsx';
 import Contact from './pages/Contact.jsx';
 import About from './pages/About.jsx';
+import WhyChooseUs from './pages/WhyChooseUs.jsx';
 import Testimonials from './pages/Testimonials.jsx';
 import NotFound from './pages/NotFound.jsx';
 import WhatsAppButton from './components/WhatsAppButton.jsx';
 import ServiceDetail from './pages/ServiceDetail.jsx';
-import WhyChooseUs from './pages/WhyChooseUs.jsx';
 
 export default function App() {
   const { pathname } = useLocation();
   useScrollReveal();
   useFX();
 
+  const { hash } = useLocation();
+
+  // New page: start at the top. A link like /#process: scroll to that section on the home page.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+    const t = setTimeout(() => {
+      const el = document.getElementById(hash.slice(1));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
+    return () => clearTimeout(t);
+  }, [pathname, hash]);
 
   return (
     <>
@@ -41,12 +51,13 @@ export default function App() {
             <Route path="/work" element={<Navigate to="/portfolio" replace />} />
             <Route path="/services" element={<Services />} />
             <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/process" element={<Process />} />
+            {/* Process now lives on the Why choose us page */}
+            <Route path="/why-choose-us" element={<WhyChooseUs />} />
+            <Route path="/process" element={<Navigate to="/why-choose-us#process" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/why-choose-us" element={<WhyChooseUs />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>

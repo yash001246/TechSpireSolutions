@@ -13,6 +13,7 @@ import Portfolio from './pages/Portfolio.jsx';
 import Contact from './pages/Contact.jsx';
 import About from './pages/About.jsx';
 import WhyChooseUs from './pages/WhyChooseUs.jsx';
+import TeamProfile from './pages/TeamProfile.jsx';
 import Testimonials from './pages/Testimonials.jsx';
 import NotFound from './pages/NotFound.jsx';
 import WhatsAppButton from './components/WhatsAppButton.jsx';
@@ -57,6 +58,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/team/:slug" element={<TeamProfile />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

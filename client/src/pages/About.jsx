@@ -5,6 +5,8 @@ import CallToAction from '../components/CallToAction.jsx';
 import company, { reasons, comparison } from '../data/company.js';
 import founder from '../data/founder.js';
 import team from '../data/team.js';
+import { slugify } from '../data/profiles.js';
+import { PIcon } from '../components/ProfileIcons.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import Icon from '../components/Icon.jsx';
 import CountUp from '../components/CountUp.jsx';
@@ -18,21 +20,25 @@ const initials = company.founder
 
 const initialsOf = (name) => name.split(' ').map((w) => w.charAt(0)).join('').slice(0, 2);
 
+// A leader card. Click it to open that person's profile page (/team/their-name).
 function Leader({ person, index }) {
   const [failed, setFailed] = useState(false);
   return (
     <article className="leader">
-      <div className={`leader-photo lp${index % 3}`}>
-        {person.photo && !failed ? (
-          <img src={person.photo} alt={person.name} loading="lazy" onError={() => setFailed(true)} />
-        ) : (
-          <span className="leader-initials" aria-hidden="true">{initialsOf(person.name)}</span>
-        )}
-        <span className="leader-badge">{person.badge || person.role}</span>
-      </div>
-      <h3>{person.name}</h3>
-      <p className="leader-role">{person.role}, {company.name}</p>
-      {person.about && <p className="muted">{person.about}</p>}
+      <Link to={`/team/${slugify(person.name)}`} className="leader-btn" aria-label={`Open ${person.name}'s profile`}>
+        <div className={`leader-photo lp${index % 3}`}>
+          {person.photo && !failed ? (
+            <img src={person.photo} alt="" loading="lazy" onError={() => setFailed(true)} />
+          ) : (
+            <span className="leader-initials" aria-hidden="true">{initialsOf(person.name)}</span>
+          )}
+          <span className="leader-badge">{person.badge || person.role}</span>
+          <span className="leader-view">View profile <PIcon name="arrow" /></span>
+        </div>
+        <h3>{person.name}</h3>
+        <p className="leader-role">{person.role}, {company.name}</p>
+        {person.about && <p className="muted">{person.about}</p>}
+      </Link>
     </article>
   );
 }
@@ -156,6 +162,10 @@ export default function About() {
                 </div>
               ))}
             </dl>
+
+            <Link to={`/team/${slugify(company.founder)}`} className="btn btn-primary founder-more">
+              View full profile <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>

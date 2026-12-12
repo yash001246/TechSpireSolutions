@@ -12,7 +12,6 @@ import Services from './pages/Services.jsx';
 import Portfolio from './pages/Portfolio.jsx';
 import Contact from './pages/Contact.jsx';
 import About from './pages/About.jsx';
-import WhyChooseUs from './pages/WhyChooseUs.jsx';
 import TeamProfile from './pages/TeamProfile.jsx';
 import Testimonials from './pages/Testimonials.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -52,9 +51,9 @@ export default function App() {
             <Route path="/work" element={<Navigate to="/portfolio" replace />} />
             <Route path="/services" element={<Services />} />
             <Route path="/portfolio" element={<Portfolio />} />
-            {/* Process now lives on the Why choose us page */}
-            <Route path="/why-choose-us" element={<WhyChooseUs />} />
-            <Route path="/process" element={<Navigate to="/why-choose-us#process" replace />} />
+            {/* The Why choose us and How we work sections live on the Home page; old links still land there */}
+            <Route path="/why-choose-us" element={<Navigate to="/#why-choose-us" replace />} />
+            <Route path="/process" element={<Navigate to="/#process" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/contact" element={<Contact />} />

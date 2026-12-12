@@ -9,7 +9,7 @@ import useFeedback from '../hooks/useFeedback.js';
 import useProjects from '../hooks/useProjects.js';
 import company, { reasons } from '../data/company.js';
 import { getThumb } from '../utils/media.js';
-import { processSteps, guarantees } from '../data/extras.js';
+import { processSteps } from '../data/extras.js';
 
 const heroWords = ['We', 'build', 'tech', 'that', 'climbs.'];
 
@@ -225,7 +225,7 @@ export default function Home() {
       </section>
 
       {/* 4. Why choose us + how we work (one section) */}
-      <section className="section white why-section merged">
+      <section className="section white why-section merged" id="why-choose-us">
         <div className="container">
           <div className="section-head">
             <div>
@@ -244,26 +244,11 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="merged-sub">
+          <div className="merged-sub" id="process">
             <div className="eyebrow">How we work</div>
             <h3 className="merged-title">From first call to launch.</h3>
           </div>
           <ProcessStepper />
-
-          {/* <div className="hw-promises">
-            <div className="hw-promises-title">Our promises to every client</div>
-            <div className="hw-promises-grid">
-              {guarantees.map((g) => (
-                <div key={g.title} className="hw-promise">
-                  <span className="icon-tile"><Icon name={g.icon} /></span>
-                  <div>
-                    <strong>{g.title}</strong>
-                    <p>{g.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>*/}
         </div>
       </section>
 

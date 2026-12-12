@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import CallToAction from '../components/CallToAction.jsx';
-import company, { reasons, comparison } from '../data/company.js';
+import company, { reasons } from '../data/company.js';
 import founder from '../data/founder.js';
 import team from '../data/team.js';
 import { slugify } from '../data/profiles.js';
@@ -10,6 +10,7 @@ import { PIcon } from '../components/ProfileIcons.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import Icon from '../components/Icon.jsx';
 import CountUp from '../components/CountUp.jsx';
+import CompareSection from '../components/CompareSection.jsx';
 import TechMarquee from '../components/TechMarquee.jsx';
 import { values, aboutFacts } from '../data/extras.js';
 
@@ -104,30 +105,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section white">
-        <div className="container">
-          <h2>Our approach compared</h2>
-          <div className="compare">
-            <div className="compare-col old">
-              <h3>{comparison.traditional.title}</h3>
-              <ul className="ticks muted-ticks">
-                {comparison.traditional.items.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="compare-vs" aria-hidden="true">VS</div>
-            <div className="compare-col new">
-              <h3>{comparison.techspire.title}</h3>
-              <ul className="ticks">
-                {comparison.techspire.items.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CompareSection />
 
       <section className="section founder" id="founder">
         <div className="container founder-grid">

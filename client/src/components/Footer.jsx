@@ -3,10 +3,10 @@ import company from '../data/company.js';
 
 const explore = [
   { to: '/', label: 'Home' },
+  { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
   { to: '/portfolio', label: 'Portfolio' },
-  { to: '/process', label: 'Process' },
-  { to: '/why-choose-us', label: 'Why Us' },
+  { to: '/#why-choose-us', label: 'Why choose us' },
   { to: '/about', label: 'About' },
   { to: '/testimonials', label: 'Testimonials' },
   { to: '/contact', label: 'Contact' }

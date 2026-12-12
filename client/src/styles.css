@@ -3134,3 +3134,32 @@ html body :is(.section.dark, .nx-dark) .nx-stats .nx-stat { background: none; bo
 [data-theme='dark'] body :is(.leader-photo, .pf-photo, .founder-photo, .avatar, .icon-tile) {
   box-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
+
+/* Leadership cards: "View profile" button readable in light and dark mode */
+.leader-view {
+  background: #0a1f3a;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+}
+.leader-view .pm-i { color: #fff; }
+
+/* Dark mode: dark glass pill with white text */
+[data-theme='dark'] body .leader-view {
+  background: rgba(6, 21, 41, 0.72) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* Phones: two cards side by side, so the button is a little smaller and centred */
+@media (max-width: 560px) {
+  .leader-view {
+    inset: auto 10px 10px 10px;
+    justify-content: center;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}

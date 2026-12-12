@@ -2673,90 +2673,6 @@ html body .page-header .lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 5
 @media (prefers-reduced-motion: reduce) { .pf-photo, .pf-hero[data-word]::before { animation: none; } }
 
 /* ============================================================
-   Claymorphism across every page
-   Puffy, soft, rounded surfaces: thick radius, a light top-left
-   highlight inside, a darker bottom-right shade inside, and a soft
-   drop shadow outside. Overrides the glass look on cards and buttons.
-   ============================================================ */
-:root {
-  --clay-1: #f4f2ff; --clay-2: #e6e3fb;
-  --clay-hi: rgba(255, 255, 255, 0.95);
-  --clay-lo: rgba(89, 79, 170, 0.22);
-  --clay-drop: rgba(70, 60, 150, 0.26);
-  --clay-r: 28px;
-}
-[data-theme='dark'] {
-  --clay-1: #222b58; --clay-2: #171e42;
-  --clay-hi: rgba(160, 175, 255, 0.16);
-  --clay-lo: rgba(0, 0, 10, 0.55);
-  --clay-drop: rgba(0, 0, 10, 0.6);
-}
-
-/* cards */
-html body :is(.svc-card, .svc-item, .project-card, .case-card, .line-card, .how-step, .tl-card, .tm-card,
-  .review, .rv-card, .featured-quote, .founder-quote, .faq-item, .trust-item, .nx-card, .nx-contact-card, .nx-form,
-  .nx-step, .s3-card, .ps-panel, .live-item, .form, .pf-contact li, .stat) {
-  background: linear-gradient(145deg, var(--clay-1), var(--clay-2));
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-  border: 0;
-  border-radius: var(--clay-r);
-  box-shadow:
-    inset 6px 6px 12px var(--clay-hi),
-    inset -8px -8px 16px var(--clay-lo),
-    12px 16px 30px -8px var(--clay-drop);
-  transition: transform 0.35s cubic-bezier(.2, .9, .3, 1.3), box-shadow 0.35s ease;
-}
-html body :is(.svc-card, .project-card, .case-card, .line-card, .tm-card, .review, .nx-card, .ps-panel):hover {
-  transform: translateY(-6px) scale(1.015);
-  box-shadow:
-    inset 6px 6px 12px var(--clay-hi),
-    inset -8px -8px 16px var(--clay-lo),
-    16px 26px 40px -10px var(--clay-drop);
-}
-html body .stat { border-left: 0; padding: 18px 22px; }
-html body .faq-item { border-radius: 22px; }
-
-/* the soft colour tints, so each card feels like its own lump of clay */
-html body :is(.svc-card, .review, .tm-card, .line-card):nth-child(3n + 1) { --clay-1: color-mix(in srgb, #ffd9cf 60%, var(--clay-1)); }
-html body :is(.svc-card, .review, .tm-card, .line-card):nth-child(3n + 2) { --clay-1: color-mix(in srgb, #d6e4ff 60%, var(--clay-1)); }
-html body :is(.svc-card, .review, .tm-card, .line-card):nth-child(3n) { --clay-1: color-mix(in srgb, #d3f5e6 60%, var(--clay-1)); }
-[data-theme='dark'] html body :is(.svc-card, .review, .tm-card, .line-card) { --clay-1: #263062; }
-
-/* buttons, chips, social icons */
-html body :is(.btn, .pm-btn, .pf-icon, .filter, .chip, .tag, .tl-chip, .nx-chip, .v-chip, .float-chip) {
-  border: 0;
-  box-shadow: inset 3px 3px 6px var(--clay-hi), inset -4px -4px 8px var(--clay-lo), 6px 8px 16px -4px var(--clay-drop);
-  transition: transform 0.25s cubic-bezier(.2, .9, .3, 1.4), box-shadow 0.25s ease;
-}
-html body :is(.btn, .pm-btn, .pf-icon, .filter, .chip):hover { transform: translateY(-3px) scale(1.04); }
-html body :is(.btn, .pm-btn, .pf-icon, .filter, .chip):active {
-  transform: translateY(1px) scale(0.97);
-  box-shadow: inset 4px 4px 8px var(--clay-lo), inset -3px -3px 6px var(--clay-hi);
-}
-html body :is(.btn-primary, .pm-btn.solid) {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--blue) 85%, #fff), var(--blue-deep, var(--blue)));
-  color: #fff;
-  box-shadow: inset 4px 4px 8px rgba(255, 255, 255, 0.4), inset -5px -5px 10px rgba(10, 15, 80, 0.45), 8px 12px 22px -6px color-mix(in srgb, var(--blue) 60%, transparent);
-}
-html body :is(.btn, .pm-btn, .pf-icon, .filter, .chip, .tl-chip, .nx-chip) { border-radius: 999px; }
-
-/* inputs look pressed into the clay */
-html body :is(.field input, .field textarea, .field select, .reviews-tools input, .reviews-tools select) {
-  border: 0; border-radius: 18px;
-  background: color-mix(in srgb, var(--clay-2) 70%, transparent);
-  box-shadow: inset 5px 5px 10px var(--clay-lo), inset -5px -5px 10px var(--clay-hi);
-}
-html body :is(.field input, .field textarea, .field select):focus { outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent); outline-offset: 2px; }
-
-/* photos and badges: pillowy */
-html body :is(.leader-photo, .pf-photo, .founder-photo, .avatar, .icon-tile) {
-  box-shadow: inset 6px 6px 14px rgba(255, 255, 255, 0.35), inset -8px -8px 16px rgba(0, 0, 30, 0.28), 14px 20px 34px -10px var(--clay-drop);
-}
-
-@media (max-width: 640px) { :root { --clay-r: 22px; } }
-@media (prefers-reduced-motion: reduce) { html body * { transition-duration: 0.01ms !important; } }
-
-/* ============================================================
    Sky blue, cloud white and scarlet red
    Cloud white surfaces and deep navy text carry the page, sky blue is the
    brand colour, and scarlet is a small, sharp accent (highlights, numbers,
@@ -3163,3 +3079,53 @@ html body :is(.section.dark, .nx-dark) .nx-stats .nx-stat { background: none; bo
     font-size: 12px;
   }
 }
+/* ===== FORCE FIX: profile page Links + Contact ===== */
+
+/* Section layout */
+body .pf-split { display: grid !important; gap: clamp(24px, 5vw, 72px) !important; align-items: start !important; }
+@media (min-width: 901px) { body .pf-split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) !important; } }
+@media (max-width: 900px) { body .pf-split { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; } }
+body .pf-prose { display: grid !important; gap: 22px !important; min-width: 0 !important; }
+
+/* Links: pills */
+body .pm-socials { display: flex !important; flex-wrap: wrap !important; gap: 12px !important; }
+body a.pm-social {
+  display: inline-flex !important; align-items: center !important; gap: 10px !important;
+  padding: 13px 22px !important; border-radius: 999px !important;
+  font-weight: 700 !important; font-size: 16px !important; line-height: 1 !important;
+  color: var(--ink) !important;
+  background: color-mix(in srgb, var(--ink) 8%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent) !important;
+}
+body a.pm-social .pm-i { width: 20px !important; height: 20px !important; }
+
+/* Contact: cards, no bullets, label above value */
+body ul.pf-contact {
+  list-style: none !important; margin: 0 !important; padding: 0 !important;
+  display: grid !important; gap: 14px !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+}
+body ul.pf-contact > li {
+  list-style: none !important;
+  display: grid !important; grid-template-columns: 46px minmax(0, 1fr) !important;
+  align-items: center !important; gap: 16px !important;
+  padding: 18px 20px !important; border-radius: 22px !important;
+  background: color-mix(in srgb, var(--ink) 6%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent) !important;
+}
+body ul.pf-contact > li::marker { content: '' !important; }
+body ul.pf-contact > li > span:last-child {
+  display: flex !important; flex-direction: column !important; gap: 3px !important;
+  min-width: 0 !important; font-size: 17px !important; font-weight: 700 !important; overflow-wrap: anywhere !important;
+}
+body ul.pf-contact small {
+  display: block !important; font-size: 12px !important; font-weight: 700 !important;
+  letter-spacing: 0.1em !important; text-transform: uppercase !important; opacity: 0.65 !important;
+}
+body ul.pf-contact .pm-link-ico {
+  display: grid !important; place-items: center !important; width: 46px !important; height: 46px !important;
+  border-radius: 14px !important; background: color-mix(in srgb, var(--blue) 18%, transparent) !important;
+}
+body ul.pf-contact .pm-i { width: 22px !important; height: 22px !important; }
+body ul.pf-contact a { color: inherit !important; }
+@media (max-width: 560px) { body ul.pf-contact { grid-template-columns: minmax(0, 1fr) !important; } }

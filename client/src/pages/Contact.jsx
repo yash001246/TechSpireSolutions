@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import PageHeader from '../components/PageHeader.jsx';
+import FeaturePhoto from '../components/FeaturePhoto.jsx';
+import PagePhotos from '../components/PagePhotos.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import Icon from '../components/Icon.jsx';
 import Faq from '../components/Faq.jsx';
@@ -162,12 +164,15 @@ export default function Contact() {
       </section>
 
       {/* FAQ */}
+      <FeaturePhoto page="/contact" index={0} />
+
       <section className="section">
         <div className="container faq-wrap">
           <SectionHead eyebrow="FAQ" title="Before you write." />
           <Faq items={contactFaqs} />
         </div>
       </section>
+      <PagePhotos page="/contact" />
     </>
   );
 }

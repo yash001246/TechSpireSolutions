@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import FeaturePhoto from '../components/FeaturePhoto.jsx';
+import PagePhotos from '../components/PagePhotos.jsx';
 import Stars from '../components/Stars.jsx';
 import LiveComments from '../components/LiveComments.jsx';
 import useFeedback from '../hooks/useFeedback.js';
@@ -239,6 +241,8 @@ export default function Testimonials() {
 
       <LiveComments />
 
+      <FeaturePhoto page="/testimonials" index={0} />
+
       <section className="section" id="share">
         <div className="container tm-share">
           <div className="tm-share-intro">
@@ -333,6 +337,8 @@ export default function Testimonials() {
           </form>
         </div>
       </section>
+
+      <PagePhotos page="/testimonials" />
 
       <section className="section dark tm-cta">
         <div className="container tm-cta-in">

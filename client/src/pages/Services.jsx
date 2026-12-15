@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import FeaturePhoto from '../components/FeaturePhoto.jsx';
+import PagePhotos from '../components/PagePhotos.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import { serviceGroups, services, stack } from '../data/services.js';
 import SectionHead from '../components/SectionHead.jsx';
@@ -104,6 +106,8 @@ export default function Services() {
         </div>
       </section>
 
+      <FeaturePhoto page="/services" index={0} />
+
       <section className="section">
         <div className="container">
           <h2>Technologies we work with</h2>
@@ -167,6 +171,8 @@ export default function Services() {
           <Faq items={servicesFaqs} />
         </div>
       </section>
+
+      <PagePhotos page="/services" />
 
       <CallToAction title="Not sure what you need?" button="Talk to us" />
     </>

@@ -1,12 +1,15 @@
 import { Link, useLocation } from 'react-router-dom';
-import Scene3D from './Scene3D.jsx';
+import Photo from './Photo.jsx';
+import { photosFor } from '../data/images.js';
 
-// Shared hero for every inner page: breadcrumb, eyebrow pill, big title, intro with a moving 3D scene and a giant outlined word behind the heading.
+// Shared hero for every inner page: breadcrumb, eyebrow pill, big title, intro with a real photo and a giant outlined word behind the heading.
 export default function PageHeader({ eyebrow, title, intro }) {
   const { pathname } = useLocation();
+  const { hero } = photosFor(pathname);
   const words = typeof title === 'string' ? title.split(' ') : null;
 
   return (
+    <>
     <section className="page-header has-visual" data-word={typeof eyebrow === 'string' ? eyebrow : undefined}
       style={typeof eyebrow === 'string' ? { '--wl': eyebrow.length } : undefined}
     >
@@ -35,7 +38,8 @@ export default function PageHeader({ eyebrow, title, intro }) {
         )}
         {intro && <p className="lead">{intro}</p>}
       </div>
-      <Scene3D page={pathname} />
+      <Photo src={hero.src} alt={hero.alt} className="ph-photo" />
     </section>
+    </>
   );
 }

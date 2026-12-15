@@ -946,3 +946,50 @@ a.nx-contact-card:hover { background: var(--surface-2); }
   .reveal { opacity: 1; transform: none; }
   .svc-marquee-track, .marquee-track, .tmq-track { animation: none; }
 }
+
+/* ============================================================
+   Real photos: hero photo beside the title + a photo band
+   on every page (replaces the 3D scenes).
+   ============================================================ */
+.photo { margin: 0; position: relative; overflow: hidden; border-radius: var(--tk-r, 36px); background: var(--surface, #f4f4f4); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1), filter 0.5s ease; }
+
+/* hero photo, to the right of the heading */
+html body .page-header .ph-photo {
+  position: absolute; z-index: 0; right: max(20px, calc((100vw - 1280px) / 2 + 20px)); top: 50%; translate: 0 -50%;
+  width: min(40vw, 500px); aspect-ratio: 4 / 5; border: 1px solid var(--line);
+  animation: ph-photo-in 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.2s both;
+}
+html body .page-header .ph-photo img { animation: ph-photo-drift 18s ease-in-out infinite alternate; }
+html body .page-header .ph-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); pointer-events: none; }
+@keyframes ph-photo-in { from { opacity: 0; transform: translateY(30px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes ph-photo-drift { to { transform: scale(1.08) translate(-1.5%, 1%); } }
+html body .page-header .container > :is(h1, .lead) { max-width: min(58%, 640px); }
+html body .page-header { min-height: 560px; }
+
+/* band of three */
+.photo-band { padding: 0 0 8px; background: var(--bg); }
+.photo-band-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-top: 28px; padding-bottom: 28px; }
+.photo-card { aspect-ratio: 4 / 3; }
+.photo-card:nth-child(2) { margin-top: 34px; }
+.photo-card figcaption {
+  position: absolute; left: 16px; bottom: 16px; padding: 9px 16px; border-radius: 50px; font-size: 13px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; background: rgba(255, 255, 255, 0.92); color: #000;
+}
+.photo-card:hover img { transform: scale(1.07); }
+html[data-theme='dark'] .photo-card figcaption { background: rgba(10, 10, 16, 0.6); color: #fff; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.2); }
+html[data-theme='dark'] .photo { background: rgba(255, 255, 255, 0.06); }
+
+/* reveal on scroll without JS: animation runs when the band is on screen */
+.photo-card { animation: photo-rise 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+@keyframes photo-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@supports not (animation-timeline: view()) { .photo-card { animation: none; } }
+
+@media (max-width: 900px) {
+  html body .page-header .ph-photo { position: relative; right: auto; top: auto; translate: none; width: min(100% - 40px, 560px); margin: 36px auto 0; aspect-ratio: 4 / 3; }
+  html body .page-header .container > :is(h1, .lead) { max-width: none; }
+  html body .page-header { min-height: 0; }
+  .photo-band-grid { grid-template-columns: 1fr; }
+  .photo-card:nth-child(2) { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .photo img, .photo-card, html body .page-header .ph-photo { animation: none !important; transition: none !important; } }

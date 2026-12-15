@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import PageHeader from '../components/PageHeader.jsx';
+import FeaturePhoto from '../components/FeaturePhoto.jsx';
+import PagePhotos from '../components/PagePhotos.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import useProjects from '../hooks/useProjects.js';
 import ProjectModal from '../components/ProjectModal.jsx';
@@ -184,6 +186,8 @@ export default function Portfolio() {
       {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
 
       {/* Our approach */}
+      <FeaturePhoto page="/portfolio" index={0} />
+
       <section className="section white">
         <div className="container">
           <SectionHead eyebrow="Our approach" title="How every project comes to life." text="The same four steps, whether it is a website, a video or a brand." />
@@ -207,6 +211,8 @@ export default function Portfolio() {
           <Faq items={portfolioFaqs} />
         </div>
       </section>
+
+      <PagePhotos page="/portfolio" />
 
       <CallToAction title="Have a project in mind?" button="Tell us about it" />
     </>

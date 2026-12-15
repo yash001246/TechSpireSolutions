@@ -10,6 +10,8 @@ import useProjects from '../hooks/useProjects.js';
 import company, { reasons } from '../data/company.js';
 import { getThumb } from '../utils/media.js';
 import { processSteps } from '../data/extras.js';
+import PagePhotos from '../components/PagePhotos.jsx';
+import FeaturePhoto from '../components/FeaturePhoto.jsx';
 
 const heroWords = ['We', 'build', 'tech', 'that', 'climbs.'];
 
@@ -225,7 +227,7 @@ export default function Home() {
       </section>
 
       {/* 4. Why choose us + how we work (one section) */}
-      <section className="section white why-section merged" id="why-choose-us">
+      <section className="section white why-section merged">
         <div className="container">
           <div className="section-head">
             <div>
@@ -244,7 +246,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="merged-sub" id="process">
+          <div className="merged-sub">
             <div className="eyebrow">How we work</div>
             <h3 className="merged-title">From first call to launch.</h3>
           </div>
@@ -253,6 +255,8 @@ export default function Home() {
       </section>
 
       {/* 5. Showcase portfolio */}
+      <FeaturePhoto page="/" index={0} />
+
       <section className="section">
         <div className="container">
           <div className="section-head">
@@ -295,6 +299,8 @@ export default function Home() {
       </section>
 
       {/* 6. Reviews */}
+      <PagePhotos page="/" />
+
       <section className="section white">
         <div className="container">
           <div className="section-head">
@@ -324,6 +330,8 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
+      <FeaturePhoto page="/" index={1} />
+
       <section className="section">
         <div className="container faq-wrap">
           <div>

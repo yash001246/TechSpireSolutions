@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
+import FeaturePhoto from '../components/FeaturePhoto.jsx';
+import PagePhotos from '../components/PagePhotos.jsx';
 import CallToAction from '../components/CallToAction.jsx';
 import company, { reasons } from '../data/company.js';
 import founder from '../data/founder.js';
@@ -90,6 +92,8 @@ export default function About() {
         </div>
       </section>
 
+      <FeaturePhoto page="/about" index={0} />
+
       <section className="section dark">
         <div className="container">
           <div className="eyebrow light">Why choose TechSpire</div>
@@ -148,6 +152,8 @@ export default function About() {
         </div>
       </section>
 
+      <PagePhotos page="/about" />
+
       <section className="section" id="team">
         <div className="container">
           <div className="section-head">
@@ -197,6 +203,8 @@ export default function About() {
       <section className="section tmq-section">
         <TechMarquee />
       </section>
+
+      <FeaturePhoto page="/about" index={1} />
 
       <section className="section white">
         <div className="container split">

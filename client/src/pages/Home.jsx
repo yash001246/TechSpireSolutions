@@ -247,8 +247,7 @@ export default function Home() {
           </div>
 
           <div className="merged-sub">
-            <div className="eyebrow"></div>
-            <h3 className="merged-title">From first call to launch.</h3>
+            <div className="eyebrow">How we work</div>
           </div>
           <ProcessStepper />
         </div>

@@ -10,7 +10,7 @@ export default function PageHeader({ eyebrow, title, intro }) {
 
   return (
     <>
-    <section className="page-header has-visual" data-word={typeof eyebrow === 'string' ? eyebrow : undefined}
+    <section className={`page-header${hero && hero.src ? ' has-photo-img' : ''}`} data-word={typeof eyebrow === 'string' ? eyebrow : undefined}
       style={typeof eyebrow === 'string' ? { '--wl': eyebrow.length } : undefined}
     >
       <span className="ph-grid" aria-hidden="true" />
@@ -38,7 +38,7 @@ export default function PageHeader({ eyebrow, title, intro }) {
         )}
         {intro && <p className="lead">{intro}</p>}
       </div>
-      <Photo src={hero.src} alt={hero.alt} className="ph-photo" />
+      {hero && hero.src && <Photo src={hero.src} alt={hero.alt} className="ph-photo" />}
     </section>
     </>
   );

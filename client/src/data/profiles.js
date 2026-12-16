@@ -34,7 +34,7 @@ const profiles = {
     phone: '',
     socials: [
       { type: 'instagram', url: '' },
-      { type: 'linkedin', url: '' },
+      { type: 'linkedin', url: 'https://www.linkedin.com/in/the-veloura-soul/' },
       { type: 'x', url: '' }
     ],
     links: [],

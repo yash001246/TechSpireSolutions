@@ -994,32 +994,3 @@ html[data-theme='dark'] .photo { background: rgba(255, 255, 255, 0.06); }
 }
 @media (prefers-reduced-motion: reduce) { .photo img, .photo-card, html body .page-header .ph-photo { animation: none !important; transition: none !important; } }  */
 
-/* ============================================================
-   Home hero background image
-   Files (in client/public/images/):
-     public/hero-bg.jpg          desktop and tablet
-     public/hero-bg-mobile.jpg   phones (up to 700px wide)
-   ============================================================ */
-html body .hero {
-  position: relative; isolation: isolate;
-  background-color: #f3f0ff;
-  background-image: url('/hero-bg.jpg');
-  background-size: cover; background-position: right center; background-repeat: no-repeat;
-}
-@media (max-width: 700px) {
-  html body .hero { background-image: url('/hero-bg-mobile.jpg'); background-position: center top; }
-}
-/* very light cover on the left only, so the heading stays crisp over the picture */
-html body .hero::before {
-  display: block; content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 80%);
-}
-@media (max-width: 700px) { html body .hero::before { background: rgba(255, 255, 255, 0.38); } }
-
-/* dark mode: same picture, darkened so it reads as a deep violet glow */
-html[data-theme='dark'] body .hero { background-color: #0b0720; background-image: url('/hero-bg.jpg'); background-size: cover; background-position: right center; }
-@media (max-width: 700px) { html[data-theme='dark'] body .hero { background-image: url('/hero-bg-mobile.jpg'); background-position: center top; } }
-html[data-theme='dark'] body .hero::before { background: linear-gradient(90deg, rgba(8, 5, 30, 0.82) 0%, rgba(30, 18, 90, 0.55) 55%, rgba(60, 35, 160, 0.35) 100%); }
-
-/* the browser/video frame on the right gets a soft frosted look so it sits well on the picture */
-html body .hero .hero-media { border-color: rgba(255, 255, 255, 0.7); }

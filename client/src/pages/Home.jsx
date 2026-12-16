@@ -227,7 +227,7 @@ export default function Home() {
       </section>
 
       {/* 4. Why choose us + how we work (one section) */}
-      <section className="section white why-section merged">
+      <section className="section white why-section merged" id="why-choose-us">
         <div className="container">
           <div className="section-head">
             <div>
@@ -246,8 +246,9 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="merged-sub">
+          <div className="merged-sub" id="process">
             <div className="eyebrow">How we work</div>
+            <h3 className="merged-title">From first call to launch.</h3>
           </div>
           <ProcessStepper />
         </div>

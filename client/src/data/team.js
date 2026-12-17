@@ -8,7 +8,7 @@ const team = [
     role: 'CMD',
     photo: '/saurabh-singh.jpeg',
     about: '',   // optional: one short line about this person, or leave empty
-    bio: ['Chief Managing Director (CMD) at TechSpire Solutions | Entrepreneur | Founder & CEO at Veloura Soul Building businesses, shaping ideas, and turning visions into meaningful ventures. Passionate about entrepreneurship, business growth, innovation, and creating impactful brands.TechSpire Solutions — Technology. Creativity. Innovation.Veloura Soul — Building a brand with purpose and identity.'],
+    bio: ['Chief Managing Director (CMD) at TechSpire Solutions | Entrepreneur | Founder & CEO at The Veloura Soul Building businesses, shaping ideas, and turning visions into meaningful ventures. Passionate about entrepreneurship, business growth, innovation, and creating impactful brands.TechSpire Solutions — Technology. Creativity. Innovation.Veloura Soul — Building a brand with purpose and identity.'],
   }
 ];
 

@@ -38,7 +38,7 @@ export default function Footer() {
         <div className="footer-inner">
           <div className="footer-col wide">
             <Link to="/" className="footer-brandlink">
-              <img className="footer-logo" src="/logo.png" alt="" width="64" height="64" />
+              <img className="footer-logo" src="/footer.jpeg" alt="" width="175" height="175" />
               <span className="footer-brand">{company.name}</span>
             </Link>
             <p>{company.tagline}. We create software, brands and platforms that help teams reach higher.</p>
